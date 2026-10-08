@@ -123,8 +123,10 @@ export default function Story() {
               <li key={s.key} className={i === step ? 'on' : undefined} aria-current={interactive && i === step ? 'step' : undefined}>
                 <span className="story-n mono">{String(i + 1).padStart(2, '0')} · {s.label}</span>
                 <h3>{s.title}</h3>
-                <p>{s.body}</p>
-                <span className="story-stack mono">{s.stack}</span>
+                <div className="story-detail"><div>
+                  <p>{s.body}</p>
+                  <span className="story-stack mono">{s.stack}</span>
+                </div></div>
               </li>
             ))}
           </ol>
@@ -132,7 +134,7 @@ export default function Story() {
         <div className="story-scene" aria-hidden="true">
           <div className="layers">
             {steps.map((s, i) => (
-              <div key={s.key} className={`plate plate-${s.key}${i === step ? ' on' : ''}`} style={{ '--z': steps.length - 1 - i }}>
+              <div key={s.key} className={`plate plate-${s.key}${i === step ? ' on' : ''}${i < step ? ' above' : ''}`} style={{ '--z': steps.length - 1 - i }}>
                 <Plate k={s.key} />
                 <span className="plate-label mono">{s.label}</span>
               </div>

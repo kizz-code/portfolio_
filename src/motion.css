@@ -60,6 +60,7 @@
 }
 .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .shot[data-p='0'] { z-index: 3; transform: none; }
+.shot:not([data-p='0']) { pointer-events: none; }
 .shot[data-p='1'] { z-index: 2; transform: translate(7%, -9%) scale(0.94); filter: brightness(0.95); }
 .shot[data-p='2'] { z-index: 1; transform: translate(14%, -18%) scale(0.88); filter: brightness(0.88); opacity: 0.85; }
 .shots-caption { margin-top: 1.25rem; display: flex; align-items: center; gap: 1rem; min-height: 2rem; }
@@ -264,9 +265,14 @@
 .story.is-live .story-stage { position: sticky; top: var(--nav-h); height: calc(100svh - var(--nav-h)); }
 .story-kicker { color: var(--accent); margin-bottom: 1.25rem; }
 .story-steps { display: grid; gap: 1.1rem; }
-.story-steps li { padding-left: 1rem; border-left: 2px solid var(--line); transition: opacity 300ms ease, border-color 300ms ease; }
-.story.is-live .story-steps li { opacity: 0.32; }
-.story.is-live .story-steps li.on { opacity: 1; border-color: var(--accent-bright); }
+.story-steps li { padding-left: 1rem; border-left: 2px solid var(--line); transition: border-color 300ms ease; }
+.story-detail { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 450ms var(--ease-out), opacity 300ms ease; }
+.story-detail > div { overflow: hidden; min-height: 0; }
+/* Live: inactive steps collapse to a readable title; the active one opens. */
+.story.is-live .story-steps li:not(.on) .story-detail { grid-template-rows: 0fr; opacity: 0; }
+.story.is-live .story-steps li:not(.on) h3 { color: var(--text-3); }
+.story.is-live .story-steps li.on { border-color: var(--accent-bright); }
+.story.is-live .story-steps h3 { transition: color 300ms ease; }
 .story-n { font-size: 0.75rem; color: var(--text-3); text-transform: uppercase; letter-spacing: 0.04em; }
 .story-steps h3 { font-size: clamp(1.125rem, 1.8vw, 1.375rem); font-weight: 600; letter-spacing: -0.025em; line-height: 1.25; margin: 0.25rem 0 0.35rem; }
 .story-steps p { color: var(--text-2); font-size: 0.9375rem; line-height: 1.55; max-width: 46ch; }
@@ -288,6 +294,8 @@
 }
 .story.is-live .plate { opacity: calc(1 - var(--x) * 0.45); }
 .story.is-live .plate.on { --lift: 1; opacity: 1; border-color: var(--accent-bright); }
+/* Layers above the active one float away so it can be read. */
+.story.is-live .plate.above { --lift: 4; opacity: 0.07; }
 .plate > img { width: 100%; height: 100%; object-fit: cover; object-position: top left; }
 .plate-label {
   position: absolute; left: 0.75rem; top: 0.6rem; z-index: 2;
