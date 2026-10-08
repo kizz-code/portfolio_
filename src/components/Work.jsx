@@ -53,7 +53,7 @@ export default function Work() {
           <span className="label">What I've built</span>
         </div>
         <h2 id="work-title" className="h2" data-reveal style={{ marginBottom: 'clamp(2.5rem, 5vw, 4rem)', maxWidth: '20ch' }}>
-          Side projects, live and open source.
+          Side projects, built end to end.
         </h2>
 
         <div className="work-grid">

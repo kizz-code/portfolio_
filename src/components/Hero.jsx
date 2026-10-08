@@ -76,7 +76,7 @@ export default function Hero() {
                     {s.award && <Trophy size={12} aria-hidden="true" />}
                     {s.tag}
                   </span>
-                  <span>
+                  <span className="status-text">
                     <span className="status-role">{s.role}</span>
                     <span className="status-org">{s.org}</span>
                   </span>

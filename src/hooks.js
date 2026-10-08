@@ -10,14 +10,15 @@ export function useReveal() {
       els.forEach((el) => el.classList.add('in'))
       return
     }
+    const pending = new Set(els)
+    const show = (el) => { el.classList.add('in'); io.unobserve(el); pending.delete(el) }
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('in')
-            io.unobserve(e.target)
-          }
-        })
+        entries.forEach((e) => { if (e.isIntersecting) show(e.target) })
+        // A fast scroll or an anchor jump can carry an element from below the viewport
+        // to above it between two frames, so it never "intersects". Reveal anything
+        // already scrolled past whenever the observer wakes up.
+        pending.forEach((el) => { if (el.getBoundingClientRect().bottom < 0) show(el) })
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     )
