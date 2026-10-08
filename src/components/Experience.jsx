@@ -1,20 +1,22 @@
 import { experience } from '../data.js'
 import { ArrowUpRight } from './icons.jsx'
+import { SplitWords } from './motion.jsx'
 
 export default function Experience() {
   return (
     <section id="experience" className="section" aria-labelledby="experience-title">
       <div className="container">
-        <div className="section-top" data-reveal>
-          <div className="section-head"><span className="idx">02</span><span className="label">Experience</span></div>
-          <h2 id="experience-title" className="h2">Shipping on a live fintech product.</h2>
+        <div className="section-top">
+          <div className="section-head" data-reveal><span className="idx">02</span><span className="label">Experience</span></div>
+          <h2 id="experience-title" className="h2" data-reveal="words"><SplitWords text="Shipping on a live fintech product." /></h2>
         </div>
 
         <ol className="timeline">
+          <li className="timeline-fill" role="presentation" aria-hidden="true" />
           {experience.map((job, i) => (
             <li key={job.org} className={`job${job.upcoming ? ' upcoming' : ''}`} data-reveal style={{ '--i': i }}>
               <div className="job-when"><span className="label">{job.period}</span></div>
-              <div className="job-card">
+              <div className="job-card spot">
                 <div className="job-top">
                   <h3 className="job-role">{job.role}</h3>
                   {job.upcoming && <span className="pill-upcoming">Incoming</span>}

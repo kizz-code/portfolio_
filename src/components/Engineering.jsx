@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { skills, systems } from '../data.js'
+import { SplitWords } from './motion.jsx'
 
 // A pipeline diagram you can step through: each stage is a button, and the
 // panel below explains what happens there. Arrow keys move between stages.
@@ -10,11 +11,23 @@ function Diagram() {
   const s = systems[sys]
   const n = s.nodes[node]
 
-  const pickSystem = (i) => { setSys(i); setNode(0) }
+  const [running, setRunning] = useState(false)
+
+  // "Run the pipeline": step through every stage, then stop on the last one.
+  useEffect(() => {
+    if (!running) return
+    if (node >= s.nodes.length - 1) { setRunning(false); return }
+    const id = setTimeout(() => setNode((v) => v + 1), 1700)
+    return () => clearTimeout(id)
+  }, [running, node, s.nodes.length])
+
+  const run = () => { if (running) { setRunning(false); return } setNode(0); setRunning(true) }
+  const pickSystem = (i) => { setRunning(false); setSys(i); setNode(0) }
   const onKey = (e) => {
     const dir = e.key === 'ArrowRight' || e.key === 'ArrowDown' ? 1 : e.key === 'ArrowLeft' || e.key === 'ArrowUp' ? -1 : 0
     if (!dir) return
     e.preventDefault()
+    setRunning(false)
     const next = (node + dir + s.nodes.length) % s.nodes.length
     setNode(next)
     nodeRefs.current[next]?.focus()
@@ -22,24 +35,29 @@ function Diagram() {
 
   return (
     <div data-reveal>
-      <div className="sys-tabs" role="tablist" aria-label="System">
+      <div className="diagram-bar">
+      <div className="sys-tabs" role="tablist" aria-label="System" style={{ marginBottom: 0 }}>
         {systems.map((x, i) => (
           <button key={x.id} type="button" role="tab" id={`sys-${x.id}`} aria-selected={i === sys} aria-controls="sys-panel" onClick={() => pickSystem(i)}>
             {x.label}
           </button>
         ))}
       </div>
+        <button type="button" className="btn run-btn" aria-pressed={running} onClick={run}>
+          <span className="dot" aria-hidden="true" /> {running ? 'Stop' : 'Run the pipeline'}
+        </button>
+      </div>
       <div id="sys-panel" role="tabpanel" aria-labelledby={`sys-${s.id}`} className="diagram">
         <ol className="flow" aria-label={`${s.label} pipeline`} onKeyDown={onKey}>
           {s.nodes.map((x, i) => (
-            <li key={x.t}>
+            <li key={x.t} className={i < node ? 'passed' : i === node ? 'current' : undefined}>
               <button
                 ref={(el) => { nodeRefs.current[i] = el }}
                 type="button"
-                className="node"
+                className={`node${i < node ? ' passed' : ''}`}
                 aria-pressed={i === node}
                 aria-controls="node-detail"
-                onClick={() => setNode(i)}
+                onClick={() => { setRunning(false); setNode(i) }}
               >
                 <span className="n">{String(i + 1).padStart(2, '0')}</span>
                 <span className="t">{x.t}</span>
@@ -56,6 +74,7 @@ function Diagram() {
             <p>{n.d}</p>
           </div>
         </div>
+        <div className="run-progress" aria-hidden="true"><span style={{ '--p': (node + 1) / s.nodes.length }} /></div>
         <p className="diagram-cap">{s.caption}</p>
       </div>
     </div>
@@ -66,17 +85,17 @@ export default function Engineering() {
   return (
     <section id="engineering" className="section" aria-labelledby="engineering-title">
       <div className="container">
-        <div className="section-top" data-reveal>
-          <div className="section-head"><span className="idx">04</span><span className="label">Engineering depth</span></div>
-          <h2 id="engineering-title" className="h2">How the systems are put together.</h2>
-          <p className="section-intro">Click through each stage. The diagrams show the real data paths, from raw input to the screen.</p>
+        <div className="section-top">
+          <div className="section-head" data-reveal><span className="idx">04</span><span className="label">Engineering depth</span></div>
+          <h2 id="engineering-title" className="h2" data-reveal="words"><SplitWords text="How the systems are put together." /></h2>
+          <p className="section-intro" data-reveal>Run the pipeline, or click through each stage. The diagrams show the real data paths, from raw input to the screen.</p>
         </div>
 
         <Diagram />
 
         <div className="skills">
           {skills.map((g, gi) => (
-            <div key={g.group} className="skill-group" data-reveal style={{ '--i': gi % 3 }}>
+            <div key={g.group} className="skill-group spot" data-reveal style={{ '--i': gi % 3 }}>
               <h3 className="label">{g.group}</h3>
               <ul>
                 {g.items.map(([name, uses]) => (

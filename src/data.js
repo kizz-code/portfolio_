@@ -28,6 +28,37 @@ export const heroShots = [
   { key: 'network', label: 'Network', alt: 'Abhedya-Chakra network view: one victim\'s trail through a collector account and its distributors.' },
 ]
 
+// Three real product screens that shuffle forward in the hero.
+export const heroStack = [
+  { img: 'abhedya-dashboard-800', name: 'Abhedya-Chakra', note: '1st Prize, Void Hacks 8.0', href: '#case/abhedya', w: 800, h: 357 },
+  { img: 'shopeasy-640', name: 'ShopEasy', note: 'full-stack store with Razorpay', href: '#case/shopeasy', w: 640, h: 400 },
+  { img: 'cryptex-640', name: 'Cryptex', note: 'crypto market analytics', href: '#projects', w: 640, h: 400 },
+]
+
+export const marquee = [
+  ['1st Prize', 'Void Hacks 8.0'],
+  ['Full Stack Developer Intern', 'Equinext'],
+  ['Incoming', 'Software Engineering Intern at EPAM'],
+  ['2M transactions', 'in under 30 s'],
+  ['1,073 of 1,073', 'mules found, 0 false positives'],
+  ['160+', 'LeetCode problems'],
+]
+
+export const award = {
+  facts: [
+    ['Format', '36-hour hackathon'],
+    ['Theme', 'Cyber security and digital forensics'],
+    ['Problem set with', 'Indore Police Commissionerate'],
+    ['Team', 'Srijan-Coders, four members'],
+  ],
+  results: [
+    { value: '26.7 s', label: 'to ingest, index and score 2M transactions (target: 60 s)' },
+    { value: '1073', label: 'mule accounts found, all of them, with 0 false positives' },
+    { value: '300/300', label: 'victim trails traced exactly across three mule layers' },
+    { value: '3.7 ms', label: 'median for a four-hop victim money trace' },
+  ],
+}
+
 export const proof = [
   { tag: 'Now', title: 'Full Stack Developer Intern', sub: 'Equinext, since June 2026', href: '#experience' },
   { tag: 'Incoming', title: 'Software Engineering Intern', sub: 'EPAM Systems', href: '#experience' },
@@ -218,7 +249,7 @@ export const caseStudies = {
     title: 'Abhedya-Chakra',
     lede: 'Money-mule detection, tracing and freeze engine for the 1930 cyber-fraud helpline. Built in 36 hours with team Srijan-Coders.',
     facts: [['Role', 'Engine, API, officer UI'], ['Team', 'Kartikey Yadav, Sarthak Malakar, Vaishnavi Khatri, me'], ['Format', '36-hour hackathon'], ['Problem set with', 'Indore Police Commissionerate']],
-    image: { key: 'trace', alt: 'Victim trace screen: one complainant\'s money followed across mule layers with amounts and times.' },
+    image: { key: 'dashboard', alt: 'Abhedya-Chakra dashboard: where 300 victims\' money went, and how much can still be frozen.' },
     sections: [
       { h: 'Context', p: 'When a victim reports cyber fraud, the money has usually moved through several mule accounts within minutes: collectors, then distributors, then cash-out. Officers receive multi-bank transaction exports with millions of rows, and spreadsheets give up.' },
       { h: 'Constraints', list: ['Run fully offline on one laptop: the data cannot leave the machine.', 'Ingest and score 2,000,000 transactions within 60 seconds.', 'Trace a victim four hops deep in under 2 seconds.', 'Documents must be safe to put in front of a court: no invented numbers.'] },

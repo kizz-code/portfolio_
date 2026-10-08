@@ -1,12 +1,18 @@
 import { moreProjects, projects } from '../data.js'
 import { ArrowRight, ArrowUpRight, GithubLogo } from './icons.jsx'
+import { SplitWords } from './motion.jsx'
 
 const NewTab = () => <span className="visually-hidden"> (opens in a new tab)</span>
 
-function Card({ p, i }) {
+// Cards stick and stack while scrolling. Each card exposes a named view timeline
+// (--c1, --c2, ...) and the card before it recedes as the next one slides over it.
+function Card({ p, i, last }) {
   return (
-    <article className="card" data-reveal style={{ '--i': i }}>
-      <a className="card-media" href={p.live} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true">
+    <article
+      className="stack-card"
+      style={{ '--i': i, viewTimelineName: `--c${i + 1}`, animationTimeline: last ? undefined : `--c${i + 2}` }}
+    >
+      <a className="card-media" href={p.live} target="_blank" rel="noreferrer" tabIndex={-1} aria-hidden="true" data-reveal="clip">
         <img
           src={`/img/${p.img}-1200.webp`}
           srcSet={`/img/${p.img}-640.webp 640w, /img/${p.img}-1200.webp 1200w`}
@@ -16,7 +22,9 @@ function Card({ p, i }) {
           alt=""
           loading="lazy"
           decoding="async"
+          data-case={p.caseStudy ? p.id : undefined}
         />
+        <span className="open">Open live demo <ArrowUpRight size={14} /></span>
       </a>
       <div className="card-body">
         <div>
@@ -53,18 +61,18 @@ export default function Projects() {
   return (
     <section id="projects" className="section" aria-labelledby="projects-title">
       <div className="container">
-        <div className="section-top" data-reveal>
-          <div className="section-head"><span className="idx">03</span><span className="label">Selected projects</span></div>
-          <h2 id="projects-title" className="h2">Shipped end to end, and live.</h2>
+        <div className="section-top">
+          <div className="section-head" data-reveal><span className="idx">03</span><span className="label">Selected projects</span></div>
+          <h2 id="projects-title" className="h2" data-reveal="words"><SplitWords text="Shipped end to end, and live." /></h2>
         </div>
 
-        <div className="projects">
-          {projects.map((p, i) => <Card key={p.id} p={p} i={i} />)}
+        <div className="stack">
+          {projects.map((p, i) => <Card key={p.id} p={p} i={i} last={i === projects.length - 1} />)}
         </div>
 
         <ul id="more" className="more" aria-label="More projects">
           {moreProjects.map((p, i) => (
-            <li key={p.name} data-reveal style={{ '--i': i }}>
+            <li key={p.name} className="spot" data-reveal style={{ '--i': i }}>
               <div>
                 <h3 className="more-name">{p.name}</h3>
                 <p className="more-kind">{p.kind}</p>

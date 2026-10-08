@@ -1,87 +1,131 @@
-import { useState } from 'react'
-import { heroShots, links, proof } from '../data.js'
+import { useEffect, useRef, useState } from 'react'
+import { heroStack, links, proof } from '../data.js'
 import { ArrowDown, ArrowUpRight, FileText, Trophy } from './icons.jsx'
+import { motionOK, useMagnetic } from './motion.jsx'
 
 const NewTab = () => <span className="visually-hidden"> (opens in a new tab)</span>
 
-// The hero's visual is a real product: Abhedya-Chakra's officer UI.
-// Visitors switch screens themselves; nothing auto-rotates.
-function ProductView() {
-  const [current, setCurrent] = useState(0)
-  const shot = heroShots[current]
+// Real product screens stacked in 3D. They shuffle forward every few seconds,
+// tilt toward the pointer, and pause while hovered, focused or off-screen.
+function ShotStack() {
+  const [front, setFront] = useState(0)
+  const [paused, setPaused] = useState(false)
+  const [visible, setVisible] = useState(true)
+  const shots = useRef(null)
+  const n = heroStack.length
+
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
+    io.observe(shots.current)
+    return () => io.disconnect()
+  }, [])
+
+  useEffect(() => {
+    if (paused || !visible || !motionOK()) return
+    const id = setInterval(() => setFront((f) => (f + 1) % n), 3600)
+    return () => clearInterval(id)
+  }, [paused, visible, n])
+
+  useEffect(() => {
+    const el = shots.current
+    if (!el || !window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return
+    const wrap = el.parentElement
+    let frame = 0
+    const move = (e) => {
+      const r = wrap.getBoundingClientRect()
+      const x = (e.clientX - r.left) / r.width - 0.5
+      const y = (e.clientY - r.top) / r.height - 0.5
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => {
+        el.style.setProperty('--ry', `${-9 + x * 12}deg`)
+        el.style.setProperty('--rx', `${5 - y * 9}deg`)
+      })
+    }
+    const leave = () => { cancelAnimationFrame(frame); el.style.removeProperty('--ry'); el.style.removeProperty('--rx') }
+    wrap.addEventListener('pointermove', move)
+    wrap.addEventListener('pointerleave', leave)
+    return () => { cancelAnimationFrame(frame); wrap.removeEventListener('pointermove', move); wrap.removeEventListener('pointerleave', leave) }
+  }, [])
+
+  const current = heroStack[front]
   return (
-    <figure className="enter" style={{ '--d': 200 }}>
-      <a className="browser" href="#case/abhedya" style={{ display: 'block' }}>
-        <span className="visually-hidden">Open the Abhedya-Chakra case study</span>
-        <div className="browser-bar" aria-hidden="true">
-          <span className="browser-dots"><i /><i /><i /></span>
-          <span className="browser-title">abhedya-chakra / {shot.label.toLowerCase()}</span>
-        </div>
-        <div className="browser-view">
-          {heroShots.map((s, i) => (
-            <img
-              key={s.key}
-              className={i === current ? 'active' : undefined}
-              src={`/img/abhedya-${s.key}-800.webp`}
-              srcSet={`/img/abhedya-${s.key}-800.webp 800w, /img/abhedya-${s.key}-1600.webp 1600w`}
-              sizes="(max-width: 860px) 92vw, 640px"
-              width="800"
-              height="357"
-              alt={i === current ? s.alt : ''}
-              decoding="async"
-              fetchpriority={i === 0 ? 'high' : undefined}
-              loading={i === 0 ? 'eager' : 'lazy'}
-            />
+    <div
+      className="stack-wrap shots-in"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
+      <div className="shots" ref={shots}>
+        {heroStack.map((s, i) => {
+          const p = (i - front + n) % n
+          return (
+            <a key={s.img} className="shot" data-p={p} href={s.href} tabIndex={p === 0 ? 0 : -1} aria-hidden={p === 0 ? undefined : 'true'}>
+              <span className="visually-hidden">{s.name}: {s.note}</span>
+              <img src={`/img/${s.img}.webp`} width={s.w} height={s.h} alt="" decoding="async"
+                fetchpriority={i === 0 ? 'high' : undefined} />
+            </a>
+          )
+        })}
+      </div>
+      <div className="shots-caption">
+        <div className="shots-dots" role="group" aria-label="Choose a screen">
+          {heroStack.map((s, i) => (
+            <button key={s.img} type="button" aria-pressed={front === i} aria-label={`Show ${s.name}`} onClick={() => setFront(i)} />
           ))}
         </div>
-      </a>
-      <figcaption className="hero-visual-foot">
-        <span className="hero-visual-cap"><strong>Abhedya-Chakra</strong>, 1st Prize at Void Hacks 8.0</span>
-        <span className="shot-tabs" role="group" aria-label="Choose a screen">
-          {heroShots.map((s, i) => (
-            <button key={s.key} type="button" aria-pressed={i === current} onClick={() => setCurrent(i)}>{s.label}</button>
-          ))}
-        </span>
-      </figcaption>
-    </figure>
+        <p className="shots-label"><strong>{current.name}</strong>, {current.note}</p>
+      </div>
+    </div>
   )
 }
 
 export default function Hero() {
+  const cta = useRef(null)
+  useMagnetic(cta)
+  const words = ['I', 'build', 'products', 'from']
+
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="container">
         <div className="hero-grid">
           <div>
             <p className="label hero-eyebrow enter">Kshitiz Kumar · Software engineer</p>
-            <h1 id="hero-title" className="hero-title enter" style={{ '--d': 60 }}>
-              I build products from <em>interface to backend</em>.
+            <h1 id="hero-title" className="hero-title">
+              {words.map((w, i) => (
+                <span key={w}><span className="w"><span style={{ '--wi': i }}>{w}</span></span>{' '}</span>
+              ))}
+              <em><span className="hl">
+                <span className="w"><span style={{ '--wi': 4 }}>interface</span></span>{' '}
+                <span className="w"><span style={{ '--wi': 5 }}>to</span></span>{' '}
+                <span className="w"><span style={{ '--wi': 6 }}>backend</span></span>
+              </span></em><span className="w"><span style={{ '--wi': 6 }}>.</span></span>
             </h1>
-            <p className="hero-sub enter" style={{ '--d': 120 }}>
+            <p className="hero-sub enter" style={{ '--d': 520 }}>
               I'm Kshitiz, a 4th-year CS student at IET DAVV. I ship analytics features on a <strong>live fintech
               platform at Equinext</strong>, and I built the money-mule tracing engine that <strong>won Void Hacks 8.0</strong>.
             </p>
-            <div className="hero-ctas enter" style={{ '--d': 180 }}>
-              <a href="#work" className="btn btn-primary">
+            <div className="hero-ctas enter" style={{ '--d': 600 }}>
+              <a ref={cta} href="#work" className="btn btn-primary">
                 View selected work <ArrowDown className="arrow-d" size={16} />
               </a>
               <a href={links.resume} className="btn" download="Kshitiz_Kumar_Resume.pdf">
                 <FileText size={16} /> Download résumé
               </a>
             </div>
-            <p className="hero-secondary enter" style={{ '--d': 220 }}>
+            <p className="hero-secondary enter" style={{ '--d': 660 }}>
               <a className="link ext" href={links.resume} target="_blank" rel="noreferrer">View résumé<ArrowUpRight size={14} /><NewTab /></a>
               <a className="link ext" href={links.github} target="_blank" rel="noreferrer">GitHub<ArrowUpRight size={14} /><NewTab /></a>
               <a className="link ext" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRight size={14} /><NewTab /></a>
             </p>
           </div>
-          <ProductView />
+          <ShotStack />
         </div>
 
         <ul className="proof" aria-label="At a glance">
           {proof.map((p, i) => (
-            <li key={p.title} className="enter" style={{ '--d': 260 + i * 40 }}>
-              <a href={p.href}>
+            <li key={p.title} style={{ '--pi': i }}>
+              <a href={p.href} className="spot">
                 <span className={`proof-tag${p.accent ? ' accent' : ''}`}>
                   {p.accent && <Trophy size={11} />} {p.tag}
                 </span>

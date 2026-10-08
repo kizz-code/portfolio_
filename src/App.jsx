@@ -10,12 +10,15 @@ import Achievements from './components/Achievements.jsx'
 import About from './components/About.jsx'
 import Contact from './components/Contact.jsx'
 import CaseStudies from './components/CaseStudies.jsx'
+import Marquee from './components/Marquee.jsx'
+import { useSpotlight } from './components/motion.jsx'
 import { ArrowUp } from './components/icons.jsx'
 
 const sectionIds = nav.map((n) => n.id)
 
 export default function App() {
   useReveal()
+  useSpotlight()
   const active = useActiveSection(sectionIds)
   const scrolled = useScrolled()
 
@@ -30,6 +33,7 @@ export default function App() {
         <div id="top">
           <Hero />
         </div>
+        <Marquee />
         <Featured />
         <Experience />
         <Projects />

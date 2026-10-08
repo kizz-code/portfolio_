@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { links } from '../data.js'
 import { ArrowRight, ArrowUpRight, Check, Copy } from './icons.jsx'
+import { SplitWords } from './motion.jsx'
 
 // EmailJS sends from the browser; there is no server or database of messages.
 // The public key is designed to be public; abuse limits live in the EmailJS dashboard.
@@ -74,8 +75,8 @@ export default function Contact() {
       <div className="container">
         <div className="section-head" data-reveal><span className="idx">07</span><span className="label">Contact</span></div>
         <div className="contact-grid">
-          <div data-reveal>
-            <h2 id="contact-title" className="contact-title">Let's talk.</h2>
+          <div>
+            <h2 id="contact-title" className="contact-title" data-reveal="words"><SplitWords text="Let's talk." /></h2>
             <p className="section-intro" style={{ marginTop: 0 }}>
               I'm looking for software engineering roles. Email is the fastest way to reach me.
             </p>

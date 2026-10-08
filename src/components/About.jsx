@@ -7,8 +7,8 @@ export default function About() {
           <h2 id="about-title" className="visually-hidden">About me</h2>
         </div>
         <div className="about-grid">
-          <div data-reveal>
-            <p className="about-lead">
+          <div>
+            <p className="about-lead" data-reveal>
               I like problems where the interface has to be simple and the engineering underneath <em>isn't</em>.
             </p>
             <div className="about-body">
