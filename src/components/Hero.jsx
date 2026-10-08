@@ -5,16 +5,20 @@ import { motionOK, useMagnetic } from './motion.jsx'
 
 function Name() {
   let c = 0
-  const row = (word) => (
+  const row = (word, tail) => (
     <span className="row">
       {[...word].map((ch, i) => (
         <span key={i} className="ch"><span style={{ '--c': c++ }}>{ch}</span></span>
       ))}
+      {tail}
     </span>
   )
   return (
     <h1 id="hero-title" className="hero-name" aria-label="Kshitiz Kumar">
-      <span aria-hidden="true">{row('Kshitiz')}{row('Kumar')}<span className="ch"><span className="dot" style={{ '--c': c }}>.</span></span></span>
+      <span aria-hidden="true">
+        {row('Kshitiz')}
+        {row('Kumar', <span className="ch"><span className="dot" style={{ '--c': 12 }}>.</span></span>)}
+      </span>
     </h1>
   )
 }

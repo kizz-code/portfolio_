@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useRef, useState } from 'react'
 
 const motionOK = () =>
   typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: no-preference)').matches
@@ -6,10 +6,12 @@ const motionOK = () =>
 // Splits a heading into words that rise out of clipping boxes when the parent
 // [data-reveal="words"] scrolls in. The full text stays in the DOM for readers.
 export function SplitWords({ text, offset = 0 }) {
-  return text.split(' ').map((word, i) => (
-    <span key={i} className="w">
-      <span style={{ '--wi': i + offset }}>{word}</span>{' '}
-    </span>
+  // The space sits between the clipping boxes: inside an inline-block it would collapse.
+  return text.split(' ').map((word, i, all) => (
+    <Fragment key={i}>
+      <span className="w"><span style={{ '--wi': i + offset }}>{word}</span></span>
+      {i < all.length - 1 && ' '}
+    </Fragment>
   ))
 }
 

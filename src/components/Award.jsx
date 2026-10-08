@@ -81,7 +81,7 @@ function Badge() {
     <div className="badge" aria-hidden="true">
       <svg className="ring" viewBox="0 0 100 100">
         <defs><path id="ring-path" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" /></defs>
-        <text><textPath href="#ring-path">Winner · Void Hacks 8.0 · 2026 · </textPath></text>
+        <text><textPath href="#ring-path" textLength="236" lengthAdjust="spacing">Winner · Void Hacks 8.0 · 2026 · </textPath></text>
       </svg>
       <span className="badge-core"><Trophy size={30} /></span>
     </div>
