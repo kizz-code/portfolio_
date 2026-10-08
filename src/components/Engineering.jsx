@@ -45,12 +45,14 @@ function Diagram() {
                 <span className="t">{x.t}</span>
                 <span className="s">{x.s}</span>
               </button>
+              {/* Narrow screens show the explanation right under the tapped stage. */}
+              {i === node && <p className="node-inline swap" key={`${sys}-${node}`}>{x.d}</p>}
             </li>
           ))}
         </ol>
         <div id="node-detail" className="node-detail" aria-live="polite">
           <div key={`${sys}-${node}`} className="swap">
-            <h4>{String(node + 1).padStart(2, '0')} · {n.t}</h4>
+            <h3>{String(node + 1).padStart(2, '0')} · {n.t}</h3>
             <p>{n.d}</p>
           </div>
         </div>

@@ -11,7 +11,8 @@ function ProductView() {
   const shot = heroShots[current]
   return (
     <figure className="enter" style={{ '--d': 200 }}>
-      <a className="browser" href="#case/abhedya" style={{ display: 'block' }} aria-label="Abhedya-Chakra: open the case study">
+      <a className="browser" href="#case/abhedya" style={{ display: 'block' }}>
+        <span className="visually-hidden">Open the Abhedya-Chakra case study</span>
         <div className="browser-bar" aria-hidden="true">
           <span className="browser-dots"><i /><i /><i /></span>
           <span className="browser-title">abhedya-chakra / {shot.label.toLowerCase()}</span>

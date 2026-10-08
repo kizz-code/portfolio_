@@ -73,9 +73,9 @@ export default function Nav({ active, scrolled }) {
     <>
       <header className={`nav${scrolled || open ? ' scrolled' : ''}`}>
         <div className="container nav-inner">
-          <a href="#top" className="brand" aria-label="Kshitiz Kumar, back to top" onClick={() => setOpen(false)}>
+          <a href="#top" className="brand" onClick={() => setOpen(false)}>
             <span className="brand-mark" aria-hidden="true">KK</span>
-            <span>Kshitiz Kumar</span>
+            <span>Kshitiz Kumar<span className="visually-hidden">, back to top</span></span>
           </a>
 
           <nav aria-label="Primary">
