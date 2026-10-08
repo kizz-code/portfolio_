@@ -1,139 +1,91 @@
-import { useEffect, useRef, useState } from 'react'
-import { heroShots, links, status } from '../data.js'
-import { ArrowDown, ArrowRight, GithubLogo, LinkedinLogo, FileText, Trophy } from './icons.jsx'
-import { motionOK, useMagnetic } from './motion.jsx'
+import { useState } from 'react'
+import { heroShots, links, proof } from '../data.js'
+import { ArrowDown, ArrowUpRight, FileText, Trophy } from './icons.jsx'
 
-function Name() {
-  let c = 0
-  const row = (word, tail) => (
-    <span className="row">
-      {[...word].map((ch, i) => (
-        <span key={i} className="ch"><span style={{ '--c': c++ }}>{ch}</span></span>
-      ))}
-      {tail}
-    </span>
-  )
+const NewTab = () => <span className="visually-hidden"> (opens in a new tab)</span>
+
+// The hero's visual is a real product: Abhedya-Chakra's officer UI.
+// Visitors switch screens themselves; nothing auto-rotates.
+function ProductView() {
+  const [current, setCurrent] = useState(0)
+  const shot = heroShots[current]
   return (
-    <h1 id="hero-title" className="hero-name" aria-label="Kshitiz Kumar">
-      <span aria-hidden="true">
-        {row('Kshitiz')}
-        {row('Kumar', <span className="ch"><span className="dot" style={{ '--c': 12 }}>.</span></span>)}
-      </span>
-    </h1>
-  )
-}
-
-// Real product screens stacked in 3D. They shuffle forward every few seconds,
-// tilt toward the pointer, and pause while hovered or focused.
-function ShotStack() {
-  const [front, setFront] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const shots = useRef(null)
-  const n = heroShots.length
-
-  useEffect(() => {
-    if (paused || !motionOK()) return
-    const id = setInterval(() => setFront((f) => (f + 1) % n), 3800)
-    return () => clearInterval(id)
-  }, [paused, n])
-
-  useEffect(() => {
-    const el = shots.current
-    if (!el || !window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return
-    const wrap = el.parentElement
-    let frame = 0
-    const move = (e) => {
-      const r = wrap.getBoundingClientRect()
-      const x = (e.clientX - r.left) / r.width - 0.5
-      const y = (e.clientY - r.top) / r.height - 0.5
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        el.style.setProperty('--ry', `${-10 + x * 12}deg`)
-        el.style.setProperty('--rx', `${6 - y * 10}deg`)
-      })
-    }
-    const leave = () => { cancelAnimationFrame(frame); el.style.removeProperty('--ry'); el.style.removeProperty('--rx') }
-    wrap.addEventListener('pointermove', move)
-    wrap.addEventListener('pointerleave', leave)
-    return () => { cancelAnimationFrame(frame); wrap.removeEventListener('pointermove', move); wrap.removeEventListener('pointerleave', leave) }
-  }, [])
-
-  const current = heroShots[front]
-  return (
-    <div
-      className="stack-wrap shots-in"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
-      <div className="shots" ref={shots}>
-        {heroShots.map((s, i) => {
-          const p = (i - front + n) % n
-          return (
-            <a key={s.img} className="shot" data-p={p} href={s.href} tabIndex={p === 0 ? 0 : -1}
-              aria-label={`${s.name}: ${s.note}`} aria-hidden={p === 0 ? undefined : 'true'}>
-              <img src={`/img/${s.img}.webp`} width={s.w} height={s.h} alt="" decoding="async"
-                fetchpriority={i === 0 ? 'high' : undefined} />
-            </a>
-          )
-        })}
-      </div>
-      <div className="shots-caption">
-        <div className="shots-dots" role="group" aria-label="Choose a screen">
+    <figure className="enter" style={{ '--d': 200 }}>
+      <a className="browser" href="#case/abhedya" style={{ display: 'block' }} aria-label="Abhedya-Chakra: open the case study">
+        <div className="browser-bar" aria-hidden="true">
+          <span className="browser-dots"><i /><i /><i /></span>
+          <span className="browser-title">abhedya-chakra / {shot.label.toLowerCase()}</span>
+        </div>
+        <div className="browser-view">
           {heroShots.map((s, i) => (
-            <button key={s.img} type="button" aria-pressed={front === i} aria-label={`Show ${s.name}`} onClick={() => setFront(i)} />
+            <img
+              key={s.key}
+              className={i === current ? 'active' : undefined}
+              src={`/img/abhedya-${s.key}-800.webp`}
+              srcSet={`/img/abhedya-${s.key}-800.webp 800w, /img/abhedya-${s.key}-1600.webp 1600w`}
+              sizes="(max-width: 860px) 92vw, 640px"
+              width="800"
+              height="357"
+              alt={i === current ? s.alt : ''}
+              decoding="async"
+              fetchpriority={i === 0 ? 'high' : undefined}
+              loading={i === 0 ? 'eager' : 'lazy'}
+            />
           ))}
         </div>
-        <p className="shots-label"><strong>{current.name}</strong>, {current.note.charAt(0).toLowerCase() + current.note.slice(1)}</p>
-      </div>
-    </div>
+      </a>
+      <figcaption className="hero-visual-foot">
+        <span className="hero-visual-cap"><strong>Abhedya-Chakra</strong>, 1st Prize at Void Hacks 8.0</span>
+        <span className="shot-tabs" role="group" aria-label="Choose a screen">
+          {heroShots.map((s, i) => (
+            <button key={s.key} type="button" aria-pressed={i === current} onClick={() => setCurrent(i)}>{s.label}</button>
+          ))}
+        </span>
+      </figcaption>
+    </figure>
   )
 }
 
 export default function Hero() {
-  const cta = useRef(null)
-  useMagnetic(cta)
-
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="container">
         <div className="hero-grid">
           <div>
-            <p className="label hero-eyebrow rise" style={{ '--d': 0 }}>Software developer, CS undergrad at IET DAVV</p>
-            <Name />
-            <p className="lead hero-sub rise" style={{ '--d': 450 }}>
-              I build data-heavy software: <strong>fund research tools at Equinext</strong>, and a money-mule
-              tracing engine that <strong>won Void Hacks 8.0</strong>.
+            <p className="label hero-eyebrow enter">Kshitiz Kumar · Software engineer</p>
+            <h1 id="hero-title" className="hero-title enter" style={{ '--d': 60 }}>
+              I build products from <em>interface to backend</em>.
+            </h1>
+            <p className="hero-sub enter" style={{ '--d': 120 }}>
+              I'm Kshitiz, a 4th-year CS student at IET DAVV. I ship analytics features on a <strong>live fintech
+              platform at Equinext</strong>, and I built the money-mule tracing engine that <strong>won Void Hacks 8.0</strong>.
             </p>
-            <div className="hero-ctas rise" style={{ '--d': 560 }}>
-              <a ref={cta} href="#work" className="btn btn-primary">
-                View work <ArrowDown className="arrow-d" size={16} />
+            <div className="hero-ctas enter" style={{ '--d': 180 }}>
+              <a href="#work" className="btn btn-primary">
+                View selected work <ArrowDown className="arrow-d" size={16} />
               </a>
-              <a href={links.resume} className="btn" target="_blank" rel="noreferrer">
-                <FileText size={16} /> Resume<span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-              <a href={links.github} className="icon-btn" target="_blank" rel="noreferrer" aria-label="GitHub profile" data-tip="GitHub">
-                <GithubLogo size={20} />
-              </a>
-              <a href={links.linkedin} className="icon-btn" target="_blank" rel="noreferrer" aria-label="LinkedIn profile" data-tip="LinkedIn">
-                <LinkedinLogo size={20} />
+              <a href={links.resume} className="btn" download="Kshitiz_Kumar_Resume.pdf">
+                <FileText size={16} /> Download résumé
               </a>
             </div>
+            <p className="hero-secondary enter" style={{ '--d': 220 }}>
+              <a className="link ext" href={links.resume} target="_blank" rel="noreferrer">View résumé<ArrowUpRight size={14} /><NewTab /></a>
+              <a className="link ext" href={links.github} target="_blank" rel="noreferrer">GitHub<ArrowUpRight size={14} /><NewTab /></a>
+              <a className="link ext" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRight size={14} /><NewTab /></a>
+            </p>
           </div>
-          <ShotStack />
+          <ProductView />
         </div>
 
-        <ul className="creds rise" style={{ '--d': 700 }} aria-label="Current status">
-          {status.map((s) => (
-            <li key={s.org}>
-              <a href={s.href}>
-                <span className={`cred-tag${s.award ? ' award' : ''}`}>
-                  {s.award && <Trophy size={12} />}{s.tag}
+        <ul className="proof" aria-label="At a glance">
+          {proof.map((p, i) => (
+            <li key={p.title} className="enter" style={{ '--d': 260 + i * 40 }}>
+              <a href={p.href}>
+                <span className={`proof-tag${p.accent ? ' accent' : ''}`}>
+                  {p.accent && <Trophy size={11} />} {p.tag}
                 </span>
-                <span className="cred-role">{s.role}</span>
-                <span className="cred-org">{s.org}</span>
-                <ArrowRight className="go" size={18} />
+                <span className="proof-title">{p.title}</span>
+                <span className="proof-sub">{p.sub}</span>
               </a>
             </li>
           ))}

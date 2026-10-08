@@ -1,22 +1,21 @@
-import { links, nav } from './data.js'
+import { nav } from './data.js'
 import { useActiveSection, useReveal, useScrolled } from './hooks.js'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
-import Marquee from './components/Marquee.jsx'
-import About from './components/About.jsx'
+import Featured from './components/Featured.jsx'
 import Experience from './components/Experience.jsx'
-import Award from './components/Award.jsx'
-import Work from './components/Work.jsx'
-import Approach from './components/Approach.jsx'
+import Projects from './components/Projects.jsx'
+import Engineering from './components/Engineering.jsx'
+import Achievements from './components/Achievements.jsx'
+import About from './components/About.jsx'
 import Contact from './components/Contact.jsx'
+import CaseStudies from './components/CaseStudies.jsx'
 import { ArrowUp } from './components/icons.jsx'
-import { useSpotlight } from './components/motion.jsx'
 
 const sectionIds = nav.map((n) => n.id)
 
 export default function App() {
   useReveal()
-  useSpotlight()
   const active = useActiveSection(sectionIds)
   const scrolled = useScrolled()
 
@@ -31,24 +30,24 @@ export default function App() {
         <div id="top">
           <Hero />
         </div>
-        <Marquee />
-        <About />
+        <Featured />
         <Experience />
-        <Award />
-        <Work />
-        <Approach />
+        <Projects />
+        <Engineering />
+        <Achievements />
+        <About />
         <Contact />
       </main>
 
       <footer className="footer">
         <div className="container footer-inner">
           <span>© 2026 Kshitiz Kumar</span>
-          <span>
-            Built with React and Vite. <a className="link ext" href={links.source} target="_blank" rel="noreferrer">Source</a>
-          </span>
-          <a className="link ext" href="#top">Back to top <ArrowUp size={14} aria-hidden="true" /></a>
+          <a className="link ext" href="#case/site">How this site is built</a>
+          <a className="link ext" href="#top">Back to top <ArrowUp size={14} /></a>
         </div>
       </footer>
+
+      <CaseStudies />
     </>
   )
 }

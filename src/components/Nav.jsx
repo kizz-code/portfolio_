@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { nav, links } from '../data.js'
-import { FileText, List, Moon, Sun, X } from './icons.jsx'
+import { FileText, GithubLogo, List, Moon, Sun, X } from './icons.jsx'
 
 const useIsoLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
 
@@ -90,12 +90,15 @@ export default function Nav({ active, scrolled }) {
           </nav>
 
           <div className="nav-actions">
-            <button type="button" className="icon-btn theme-toggle" onClick={toggleTheme} aria-label="Toggle dark mode" data-tip="Theme">
+            <button type="button" className="icon-btn theme-toggle" onClick={toggleTheme} aria-label="Toggle dark mode">
               <Sun className="sun" size={18} aria-hidden="true" />
               <Moon className="moon" size={18} aria-hidden="true" />
             </button>
+            <a className="icon-btn nav-gh" href={links.github} target="_blank" rel="noreferrer" aria-label="GitHub profile (opens in a new tab)">
+              <GithubLogo size={18} />
+            </a>
             <a className="btn nav-cta" href={links.resume} target="_blank" rel="noreferrer">
-              <FileText size={16} aria-hidden="true" /> Resume
+              <FileText size={16} aria-hidden="true" /> Résumé
               <span className="visually-hidden"> (opens in a new tab)</span>
             </a>
             <button
@@ -119,14 +122,14 @@ export default function Nav({ active, scrolled }) {
             {nav.map((n, i) => (
               <li key={n.id}>
                 <a href={`#${n.id}`} style={{ '--i': i }} aria-current={active === n.id ? 'true' : undefined} onClick={() => setOpen(false)}>
-                  <span>{String(i + 1).padStart(2, '0')}</span>{n.label}
+                  {n.label}
                 </a>
               </li>
             ))}
           </ol>
         </nav>
         <div className="mobile-menu-foot">
-          <a className="btn" href={links.resume} target="_blank" rel="noreferrer"><FileText size={16} aria-hidden="true" /> Resume</a>
+          <a className="btn" href={links.resume} target="_blank" rel="noreferrer"><FileText size={16} aria-hidden="true" /> Résumé</a>
           <a className="btn" href={links.github} target="_blank" rel="noreferrer">GitHub</a>
           <a className="btn" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
         </div>

@@ -1,31 +1,33 @@
 export default function About() {
   return (
     <section id="about" className="section" aria-labelledby="about-title">
-      <div className="container about-grid">
-        <div className="section-head" data-reveal>
-          <span className="idx">01</span>
-          <h2 id="about-title" className="label">Who I am</h2>
+      <div className="container">
+        <div className="section-top" data-reveal>
+          <div className="section-head"><span className="idx">06</span><span className="label">About</span></div>
+          <h2 id="about-title" className="visually-hidden">About me</h2>
         </div>
-        <div>
-          <p className="about-statement" data-reveal>
-            I like problems where the data is large, messy or high-stakes, and the interface still has to be simple
-            enough for someone to <span className="hl">act on</span>.
-          </p>
-          <div className="about-body muted" data-reveal style={{ '--i': 1 }}>
-            <p>
-              This year that meant shipping fund research and goal-planning screens for a wealth-management product at
-              Equinext, and building the engine and interface of a fraud-tracing tool for a police cyber-cell problem
-              statement, which took first place at Void Hacks 8.0.
+        <div className="about-grid">
+          <div data-reveal>
+            <p className="about-lead">
+              I like problems where the interface has to be simple and the engineering underneath <em>isn't</em>.
             </p>
-            <p>
-              Away from product work I write networking tools in C++ from raw sockets, and I practise data structures
-              and algorithms on LeetCode. Next, I join EPAM as a Software Engineering Intern.
-            </p>
+            <div className="about-body">
+              <p>
+                A fund page that never goes blank when a data provider times out. A freeze notice where every rupee
+                traces back to a transaction ID. Most of what I've built lives in that gap between what someone sees and
+                what has to be true underneath it.
+              </p>
+              <p>
+                That's why I work across layers: the React component, the API contract behind it, the query behind
+                that. Away from product work I write networking tools in C++ from raw sockets, mostly to understand
+                what the abstractions are hiding.
+              </p>
+            </div>
           </div>
-          <dl className="facts">
-            <div className="spot" data-reveal style={{ '--i': 0 }}><dt className="label">Studying</dt><dd><span className="big">B.Tech</span>Computer Science, IET DAVV, Indore</dd></div>
-            <div className="spot" data-reveal style={{ '--i': 1 }}><dt className="label">Graduating</dt><dd><span className="big">2027</span>Open to new-grad SDE roles</dd></div>
-            <div className="spot" data-reveal style={{ '--i': 2 }}><dt className="label">Focus</dt><dd><span className="big">Full-stack</span>Products, data engines, systems</dd></div>
+          <dl className="about-facts" data-reveal style={{ '--i': 1 }}>
+            <div><dt className="label">Studying</dt><dd>B.Tech Computer Science and Engineering, IET DAVV, Indore. Sept 2023 to May 2027.</dd></div>
+            <div><dt className="label">Working on</dt><dd>Analytics features at Equinext. Next: Software Engineering Intern at EPAM.</dd></div>
+            <div><dt className="label">Looking for</dt><dd>Software engineering roles: frontend, full-stack or backend.</dd></div>
           </dl>
         </div>
       </div>
