@@ -45,13 +45,28 @@ export default function Nav({ active, scrolled }) {
     }
   }, [open])
 
-  const toggleTheme = () => {
+  // Light by default; dark is opt-in and remembered. Where the View Transitions API
+  // exists, the new theme grows out of the toggle as a circle.
+  const toggleTheme = (e) => {
     const root = document.documentElement
-    const current = root.dataset.theme
-      || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
-    const next = current === 'dark' ? 'light' : 'dark'
-    root.dataset.theme = next
-    try { localStorage.setItem('theme', next) } catch { /* private mode: theme just won't persist */ }
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark'
+    const apply = () => {
+      if (next === 'dark') root.dataset.theme = 'dark'
+      else delete root.dataset.theme
+      try { localStorage.setItem('theme', next) } catch { /* private mode: theme just won't persist */ }
+    }
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (!document.startViewTransition || reduce) { apply(); return }
+    const r = e.currentTarget.getBoundingClientRect()
+    const x = r.left + r.width / 2
+    const y = r.top + r.height / 2
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))
+    document.startViewTransition(apply).ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 650, easing: 'cubic-bezier(0.16, 1, 0.3, 1)', pseudoElement: '::view-transition-new(root)' },
+      )
+    })
   }
 
   return (

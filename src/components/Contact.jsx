@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react'
 import { links } from '../data.js'
 import { ArrowRight, ArrowUpRight, Check, Copy } from './icons.jsx'
+import { SplitWords } from './motion.jsx'
 
 const EMAILJS_SERVICE_ID = 'service_shnh4aa'
 const EMAILJS_TEMPLATE_ID = 'template_g22e5ls'
@@ -68,16 +69,18 @@ export default function Contact() {
           <span className="label">Contact</span>
         </div>
         <div className="contact-grid">
-          <div data-reveal>
-            <h2 id="contact-title" className="contact-title">Let's talk.</h2>
-            <p className="lead">
+          <div>
+            <h2 id="contact-title" className="contact-title" data-reveal="words">
+              <SplitWords text="Let's talk" /><span className="w"><span className="dot" style={{ '--wi': 2 }}>.</span></span>
+            </h2>
+            <p className="lead" data-reveal>
               Open to full-time SDE roles from 2027 and to collaborations. Email is the fastest way to reach me.
             </p>
-            <div className="email-row">
+            <div className="email-row" data-reveal style={{ '--i': 1 }}>
               <a className="email-big link" href={`mailto:${links.email}`}>{links.email}</a>
               <CopyEmail />
             </div>
-            <ul className="contact-links">
+            <ul className="contact-links" data-reveal style={{ '--i': 2 }}>
               <li><a className="link ext" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRight size={14} aria-hidden="true" /></a></li>
               <li><a className="link ext" href={links.github} target="_blank" rel="noreferrer">GitHub<ArrowUpRight size={14} aria-hidden="true" /></a></li>
               <li><a className="link ext" href={links.leetcode} target="_blank" rel="noreferrer">LeetCode<ArrowUpRight size={14} aria-hidden="true" /></a></li>

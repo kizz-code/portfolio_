@@ -28,6 +28,21 @@ export const status = [
   { tag: '1st Place', role: 'Hackathon winner', org: 'Void Hacks 8.0, 2026', href: '#award', award: true },
 ]
 
+export const heroShots = [
+  { img: 'abhedya-dashboard-800', name: 'Abhedya-Chakra', note: '1st place, Void Hacks 8.0', href: '#award', w: 800, h: 357 },
+  { img: 'arcadia-640', name: 'Arcadia', note: 'Stock portfolio tracker', href: '#work', w: 640, h: 400 },
+  { img: 'cryptex-640', name: 'Cryptex', note: 'Crypto market terminal', href: '#work', w: 640, h: 400 },
+]
+
+export const marquee = [
+  ['1st Place', 'Void Hacks 8.0'],
+  ['Incoming', 'Software Engineering Intern at EPAM'],
+  ['Now', 'Software Development Intern at Equinext'],
+  ['26.7 s', 'for 2M transactions'],
+  ['300/300', 'victim trails traced exactly'],
+  ['600+', 'commits on a fintech product'],
+]
+
 export const experience = [
   {
     org: 'EPAM Systems',
@@ -131,20 +146,21 @@ export const projects = [
     live: 'https://cryptex-plum.vercel.app/',
     repo: 'https://github.com/kizz-code/Cryptex',
   },
-]
-
-export const moreProjects = [
   {
     name: 'ShopEasy',
     kind: 'Full-stack store',
-    desc: 'Catalogue, cart and checkout with JWT auth and a role-based admin panel for inventory.',
-    tech: 'React, Express, MongoDB',
-    links: [
-      { label: 'Live', href: 'https://shopeasy-frontend-wine.vercel.app' },
-      { label: 'Frontend', href: 'https://github.com/kizz-code/shopeasy-frontend' },
-      { label: 'Backend', href: 'https://github.com/kizz-code/shopeasy-backend' },
-    ],
+    img: 'shopeasy',
+    problem: 'A complete store flow, from browsing to an admin who manages stock.',
+    built: 'Catalogue with search and filters, cart and checkout, JWT authentication, and a role-based admin panel for inventory.',
+    decision: 'Frontend and API deploy separately: React on Vercel, Express on Render, MongoDB Atlas for data, CORS between them.',
+    tech: ['React', 'Express', 'MongoDB', 'JWT'],
+    live: 'https://shopeasy-frontend-wine.vercel.app',
+    repo: 'https://github.com/kizz-code/shopeasy-frontend',
+    repo2: { label: 'API', href: 'https://github.com/kizz-code/shopeasy-backend' },
   },
+]
+
+export const moreProjects = [
   {
     name: 'Ping and HTTP client',
     kind: 'Systems, C++',

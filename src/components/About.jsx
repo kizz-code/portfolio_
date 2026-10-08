@@ -9,7 +9,7 @@ export default function About() {
         <div>
           <p className="about-statement" data-reveal>
             I like problems where the data is large, messy or high-stakes, and the interface still has to be simple
-            enough for someone to <em>act on</em>.
+            enough for someone to <span className="hl">act on</span>.
           </p>
           <div className="about-body muted" data-reveal style={{ '--i': 1 }}>
             <p>
@@ -22,10 +22,10 @@ export default function About() {
               and algorithms on LeetCode. Next, I join EPAM as a Software Engineering Intern.
             </p>
           </div>
-          <dl className="facts" data-reveal style={{ '--i': 2 }}>
-            <div><dt className="label">Studying</dt><dd>B.Tech Computer Science, IET DAVV, Indore</dd></div>
-            <div><dt className="label">Graduating</dt><dd>2027</dd></div>
-            <div><dt className="label">Focus</dt><dd>Full-stack products, data engines, systems</dd></div>
+          <dl className="facts">
+            <div className="spot" data-reveal style={{ '--i': 0 }}><dt className="label">Studying</dt><dd><span className="big">B.Tech</span>Computer Science, IET DAVV, Indore</dd></div>
+            <div className="spot" data-reveal style={{ '--i': 1 }}><dt className="label">Graduating</dt><dd><span className="big">2027</span>Open to new-grad SDE roles</dd></div>
+            <div className="spot" data-reveal style={{ '--i': 2 }}><dt className="label">Focus</dt><dd><span className="big">Full-stack</span>Products, data engines, systems</dd></div>
           </dl>
         </div>
       </div>

@@ -1,5 +1,6 @@
 import { experience } from '../data.js'
 import { ArrowUpRight } from './icons.jsx'
+import { SplitWords } from './motion.jsx'
 
 export default function Experience() {
   return (
@@ -9,8 +10,8 @@ export default function Experience() {
           <span className="idx">02</span>
           <span className="label">What I'm doing now</span>
         </div>
-        <h2 id="experience-title" className="h2" data-reveal style={{ marginBottom: 'clamp(3rem, 6vw, 4.5rem)', maxWidth: '18ch' }}>
-          Shipping in fintech, with EPAM next.
+        <h2 id="experience-title" className="h2" data-reveal="words">
+          <SplitWords text="Shipping in fintech, with EPAM next." />
         </h2>
 
         <ol className="timeline">
@@ -20,14 +21,14 @@ export default function Experience() {
               <div className="job-when">
                 <span className="label">{job.period}</span>
               </div>
-              <div className="job-body">
+              <div className="job-card spot">
                 <div className="job-top">
                   <h3 className="job-role">{job.role}</h3>
                   {job.upcoming && <span className="pill-upcoming">Incoming</span>}
                 </div>
                 <p className="job-org">
                   {job.orgHref
-                    ? <a className="link ext" href={job.orgHref} target="_blank" rel="noreferrer">{job.org}<ArrowUpRight size={14} aria-hidden="true" /><span className="visually-hidden"> (opens in a new tab)</span></a>
+                    ? <a className="link ext" href={job.orgHref} target="_blank" rel="noreferrer">{job.org}<ArrowUpRight size={14} /><span className="visually-hidden"> (opens in a new tab)</span></a>
                     : job.org}
                 </p>
                 <p className="job-summary">{job.summary}</p>
