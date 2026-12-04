@@ -78,7 +78,7 @@ export default function Contact() {
           <div>
             <h2 id="contact-title" className="contact-title" data-reveal="words"><SplitWords text="Let's talk." /></h2>
             <p className="section-intro" style={{ marginTop: 0 }}>
-              I'm looking for software engineering roles. Email is the fastest way to reach me.
+              I'm looking for software engineering roles, on-site anywhere or remote. Email is the fastest way to reach me.
             </p>
             <div className="email-row">
               <a className="email-big link" href={`mailto:${links.email}`}>{links.email}</a>

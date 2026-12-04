@@ -27,7 +27,7 @@ export default function About() {
           <dl className="about-facts" data-reveal style={{ '--i': 1 }}>
             <div><dt className="label">Studying</dt><dd>B.Tech Computer Science and Engineering, IET DAVV, Indore. Sept 2023 to May 2027.</dd></div>
             <div><dt className="label">Working on</dt><dd>Analytics features at Equinext. Next: Software Engineering Intern at EPAM.</dd></div>
-            <div><dt className="label">Looking for</dt><dd>Software engineering roles: frontend, full-stack or backend.</dd></div>
+            <div><dt className="label">Looking for</dt><dd>Software engineering roles: frontend, full-stack or backend. Open to relocating or working remotely.</dd></div>
           </dl>
         </div>
       </div>

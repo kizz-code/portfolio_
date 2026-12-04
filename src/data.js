@@ -37,11 +37,11 @@ export const heroStack = [
 
 export const marquee = [
   ['1st Prize', 'Void Hacks 8.0'],
-  ['Full Stack Developer Intern', 'Equinext'],
+  ['Full Stack Developer', 'Equinext'],
   ['Incoming', 'Software Engineering Intern at EPAM'],
   ['2M transactions', 'in under 30 s'],
   ['1,073 of 1,073', 'mules found, 0 false positives'],
-  ['160+', 'LeetCode problems'],
+  ['600+', 'commits on a fintech product'],
 ]
 
 export const award = {
@@ -60,7 +60,7 @@ export const award = {
 }
 
 export const proof = [
-  { tag: 'Now', title: 'Full Stack Developer Intern', sub: 'Equinext, since June 2026', href: '#experience' },
+  { tag: 'Now', title: 'Full Stack Developer', sub: 'Equinext, internship since June 2026', href: '#experience' },
   { tag: 'Incoming', title: 'Software Engineering Intern', sub: 'EPAM Systems', href: '#experience' },
   { tag: '1st Prize', title: 'Void Hacks 8.0', sub: 'Abhedya-Chakra, team Srijan-Coders', href: '#case/abhedya', accent: true },
   { tag: '4th year', title: 'B.Tech Computer Science', sub: 'IET DAVV, Indore, class of 2027', href: '#about' },
@@ -94,10 +94,10 @@ export const experience = [
   {
     org: 'Equinext',
     orgHref: 'https://equinextstrategies.com',
-    role: 'Full Stack Developer Intern',
+    role: 'Full Stack Developer',
     period: 'Jun 2026 - Present',
-    place: 'Indore',
-    summary: 'A live mutual-fund analytics platform for wealth management. I ship features on it: NAV tracking, benchmark comparison and holdings analysis.',
+    place: 'Indore, internship',
+    summary: 'A live mutual-fund analytics platform for wealth management. I ship features on it: NAV tracking, benchmark comparison and holdings analysis. 600+ commits to the product since June.',
     points: [
       { k: 'Ownership', v: 'Each feature end to end, from the business requirement and API contract to the deployed UI.' },
       { k: 'Reliability', v: 'REST integrations for fund search, NAV history, benchmarks and holdings, with request timeouts and a database-first fallback so analytics stay up when upstream sources are slow or down.' },
@@ -228,7 +228,7 @@ export const skills = [
     ['TCP, ICMP, HTTP/1.1', [['Ping and HTTP client', '#more']]],
   ] },
   { group: 'Foundations and delivery', items: [
-    ['DSA', [['160+ LeetCode problems', 'https://leetcode.com/u/Kizziee/']]],
+    ['DSA', [['LeetCode', 'https://leetcode.com/u/Kizziee/']]],
     ['Testing', [['pytest, Playwright', '#case/abhedya'], ['Vitest', '#experience']]],
     ['Git, CI, Vercel', [['GitHub Actions', '#case/abhedya'], ['This site', '#case/site']]],
   ] },
@@ -237,7 +237,7 @@ export const skills = [
 export const achievements = [
   { title: '1st Prize, Void Hacks 8.0', body: 'With Abhedya-Chakra, team Srijan-Coders. A 36-hour hackathon; the problem statement was set with the Indore Police Commissionerate.', href: '#case/abhedya', cta: 'Case study' },
   { title: 'Finalist, national 48-hour hackathon', body: 'Built the full React frontend of KisanMitra, an AI platform for farmers: crop disease detection, market prices and weather.' },
-  { title: '160+ problems on LeetCode', body: 'Arrays, strings, linked lists, trees, graphs and greedy.', href: 'https://leetcode.com/u/Kizziee/', cta: 'Profile', external: true },
+  { title: 'Regular DSA practice on LeetCode', body: 'Arrays, strings, linked lists, trees, graphs and greedy.', href: 'https://leetcode.com/u/Kizziee/', cta: 'Profile', external: true },
   { title: 'Core organiser, college cultural event', body: 'Ran a 500+ attendee programme end to end.' },
 ]
 
