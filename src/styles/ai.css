@@ -1,0 +1,62 @@
+/* ── 04 AI build: the drawn turntable mini Kizz stands on ──────────
+   Copy and numbered pins (cols 1-5) | the stage (cols 7-12). The stage is a light box with a
+   dimensioned drawing; its fill is see-through enough for the guide line to show where it
+   runs in along the floor.
+   ─────────────────────────────────────────────────────────────── */
+
+.ai-body { position: relative; margin-top: 64px; align-items: start; }
+.ai-side { grid-column: 1 / span 5; padding-top: 6px; }
+.ai-side .owned { margin-top: 18px; }
+.pts .ow::before { top: 15px; }
+.ai-side .back { margin-top: 22px; }
+
+.fig-stage { position: relative; grid-column: 7 / span 6; }
+.stage { --stage-s: 2.1; position: relative; aspect-ratio: 552 / 520; box-shadow: 0 0 0 1px var(--ink); background: rgba(255, 255, 255, 0.55); }
+.stage > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; }
+.stage .d { stroke: var(--ink); stroke-width: 1; }
+.stage .dh { stroke: var(--hair-2); stroke-width: 1; stroke-dasharray: 3 4; }
+.stage .disc { fill: var(--white); stroke: var(--ink); stroke-width: 1.5; }
+.stage .band { fill: url(#stage-hatch); stroke: var(--ink); stroke-width: 1; }
+.stage .ring { stroke: var(--ink); stroke-width: 5; stroke-dasharray: 1 9; opacity: 0.45; }
+.stage .spin { stroke: var(--accent); stroke-width: 1.25; }
+.stage .spin-h { fill: var(--accent); }
+.stage text { fill: var(--ink-2); stroke: none; font: 500 11px var(--mono); letter-spacing: 0.06em; }
+.stage text.a { fill: var(--accent-text); }
+.pre:not(.rm) .stage .ring { animation: turn 14s linear infinite; }
+@keyframes turn { to { stroke-dashoffset: -100; } }
+
+/* Guide-line dots. The turntable's centre is at 50% across, 81.9% down (426 of 520). */
+.j-dot.jd.ai-dot { left: 50%; top: 81.9%; margin: -6px 0 0 -6px; --s: var(--stage-s); }
+/* Ghosts: the left margin just above the body, then the open column left of the stage, first
+   level with the gap above it, then 30px above the floor. */
+.j-dot.jd.ai-in { top: -50px; }
+.j-dot.jd.stage-a { left: -66px; top: -26px; }
+.j-dot.jd.stage-b { left: -66px; top: calc(81.9% - 36px); }
+/* Exit: below the caption, in the right margin. */
+.j-dot.jd.ai-end { bottom: -46px; }
+/* Phones: the still on the turntable. */
+.ai-still { position: absolute; left: 50%; bottom: calc(18.1% - 4px); width: auto; height: calc(var(--kizz-h) * var(--stage-s) * 1.1); max-width: none; transform: translateX(-50%); }
+
+/* The live caption shows only while the figure is really drawn (html.kizz-live). */
+.ai-caption { display: grid; }
+.ai-cap { grid-area: 1 / 1; }
+.ai-cap--live { visibility: hidden; }
+html.kizz-live .ai-cap--live { visibility: visible; }
+html.kizz-live .ai-cap--still { visibility: hidden; }
+
+@media (max-width: 1099px) {
+  .ai-side { grid-column: 1 / span 6; }
+  .fig-stage { grid-column: 7 / span 6; margin-top: calc(var(--kizz-h) * -0.15); }
+  .stage { --stage-s: 1.67; }
+  /* Only a gutter between the copy and the stage now: the line runs down its middle. */
+  .j-dot.jd.stage-a, .j-dot.jd.stage-b { left: -18px; }
+  .j-dot.jd.ai-in { top: calc(var(--kizz-h) * -0.15 - 56px); }
+}
+
+@media (max-width: 899px) {
+  .ai-body { margin-top: 40px; }
+  .fig-stage { margin-top: 48px; max-width: 460px; }
+  .stage { --stage-s: 1.75; }
+  .j-dot.jd.ai-in { top: -50px; }
+  .j-dot.jd.stage-a, .j-dot.jd.stage-b { left: calc(-1 * var(--gx) - 6px); }
+}

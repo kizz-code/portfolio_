@@ -5,8 +5,10 @@
   "type": "module",
   "dependencies": {
     "@emailjs/browser": "^4.3.2",
+    "lottie-web": "^5.13.0",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.2.0",

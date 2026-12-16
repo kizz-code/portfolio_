@@ -1,0 +1,113 @@
+/* ─────────────────────────────────────────────────────────────
+   The guide line and mini Kizz (desktop, 821px and up).
+   The line is an SVG behind the sections (z 0); sections sit above it (z 1), so a card hides
+   the line and the dots inside sections draw over it. Kizz is a fixed canvas above the page
+   (z 20) with a small hit area (z 21), under the nav (z 30).
+   Without JavaScript nothing here is drawn except the poster stills. html.has-line turns on
+   the line and the dot circles; html.kizz-live swaps the posters for the live 3D figure.
+   ───────────────────────────────────────────────────────────── */
+
+.journey { position: relative; }
+.journey > :not(.journey-line) { position: relative; z-index: 1; }
+
+/* ── The line ───────────────────────────────────────────────── */
+
+.journey-line {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; overflow: visible; z-index: 0;
+  display: none;
+}
+html.has-line .journey-line { display: block; }
+/* The sheet's look: the route ahead is a faint dashed ghost; the drawn line is the accent. */
+.j-track { fill: none; stroke: rgba(22, 24, 28, 0.16); stroke-width: 1; stroke-dasharray: 2 6; }
+.j-draw { fill: none; stroke: var(--path); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: var(--glow); }
+/* The fading trail (line.js 'fade'): pieces of the path, each fainter, in one group. */
+.journey-line.is-fading .j-draw { display: none; }
+.j-trail { fill: none; stroke: var(--path); stroke-width: 1.5; stroke-linecap: butt; filter: var(--glow); }
+
+/* ── Dots ───────────────────────────────────────────────────────
+   A dot always takes its space (so the layout never shifts). Drawn as a survey node: a paper
+   disc with a grey ring and centre, which turn to the accent once the line reaches it (.is-on),
+   with one ping. The stands (the hero plinth, the turntable) draw no node: he stands there.
+   Ghost dots only shape the line and are never drawn. */
+
+.j-dot { position: relative; display: block; width: 12px; height: 12px; border-radius: 50%; }
+html.has-line .j-dot:not(.jd-stand) {
+  border: 1.5px solid rgba(22, 24, 28, 0.34);
+  background: var(--paper);
+  transition: border-color 0.25s var(--ease);
+}
+html.has-line .j-dot:not(.jd-stand)::before,
+html.has-line .j-dot:not(.jd-stand)::after {
+  content: ''; position: absolute; left: 50%; top: 50%; border-radius: 50%; pointer-events: none;
+}
+html.has-line .j-dot:not(.jd-stand)::before {
+  width: 4.4px; height: 4.4px; margin: -2.2px 0 0 -2.2px;
+  background: rgba(22, 24, 28, 0.34); transition: background-color 0.25s var(--ease);
+}
+html.has-line .j-dot:not(.jd-stand)::after {
+  width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border: 1px solid var(--path); opacity: 0;
+}
+html.has-line .j-dot.is-on:not(.jd-stand) { border-color: var(--path); }
+html.has-line .j-dot.is-on:not(.jd-stand)::before { background: var(--path); }
+html.has-line:not(.rm) .j-dot.is-on:not(.jd-stand)::after { animation: j-ping 0.8s var(--ease) 1; }
+@keyframes j-ping { from { opacity: 0.9; transform: scale(1); } to { opacity: 0; transform: scale(2.6); } }
+.j-dot.rail { width: 10px; height: 10px; }
+.j-dot.ghost { visibility: hidden; }
+
+/* ── Posters: stills of Kizz standing on a dot ─────────────────
+   Feet on the dot's centre, as tall as the live figure there. Visible on first paint and
+   without JavaScript; they fade out as the 3D figure fades in, and come back if it stops.
+   The posters are renders of the live scene (same camera, tilt and lights, first frame of the
+   idle), so the swap does not jump. Each image spans 1.02 of his height above his feet (head
+   at 1.00) and 0.08 below them (the toes come forward, past the dot): 1.10 in all. */
+
+.kizz-poster {
+  --kizz-ph: calc(var(--kizz-h) * var(--s, 1));   /* his height on this dot */
+  position: absolute; left: 50%; bottom: calc(50% - var(--kizz-ph) * 0.08);
+  height: calc(var(--kizz-ph) * 1.1); width: auto; max-width: none;
+  transform: translateX(-50%);
+  pointer-events: none; user-select: none; -webkit-user-drag: none;
+  transition: opacity 0.35s var(--ease);
+}
+html.kizz-live .kizz-poster {
+  opacity: 0; visibility: hidden;
+  transition: opacity 0.35s var(--ease), visibility 0s linear 0.35s;
+}
+
+/* ── The live figure ────────────────────────────────────────── */
+
+/* A small box around him; walker.js sets its size and moves it with a transform each frame. */
+.kizz-canvas {
+  position: fixed; left: 0; top: 0; display: block;
+  pointer-events: none; z-index: 20; will-change: transform;
+  opacity: 0; transition: opacity 0.35s var(--ease);
+}
+html.kizz-live .kizz-canvas { opacity: 1; }
+
+.kizz-hit {
+  position: fixed; left: 0; top: 0; z-index: 21;
+  width: 0; height: 0; padding: 0; border: 0; border-radius: 40%;
+  background: none; cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.kizz-hit[hidden] { display: none; }
+
+/* ── Phones and small tablets: no line, no dots, no 3D; a still image instead ── */
+
+.kizz-still { display: none; }
+@media (max-width: 820px) {
+  .kizz-still { display: block; }
+  .journey-line, .j-dot { display: none !important; }
+  .kizz-canvas, .kizz-hit { display: none !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.has-line .j-dot, html.has-line .j-dot::before,
+  .kizz-poster, html.kizz-live .kizz-poster,
+  .kizz-canvas { transition: none; }
+}
+
+@media print {
+  .kizz-canvas, .kizz-hit { display: none !important; }
+}

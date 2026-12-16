@@ -1,8 +1,10 @@
 import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import App from './App.jsx'
+// Base tokens and shared classes load before App, so every section stylesheet (imported by its
+// component) comes later in the CSS bundle and can refine .btn, .wrap and friends at equal
+// specificity.
 import './styles.css'
-import './motion.css'
+import App from './App.jsx'
 
 const root = document.getElementById('root')
 const app = <React.StrictMode><App /></React.StrictMode>

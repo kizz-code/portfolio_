@@ -1,0 +1,90 @@
+/* ── 06 Contact ────────────────────────────────────────────────────
+   Email (with a copy button) and profile links (cols 1-5) | the form panel (cols 7-12).
+   The form is perch 9: the space above its top edge at the right end stays clear.
+   ─────────────────────────────────────────────────────────────── */
+
+.ct-body { margin-top: 64px; align-items: start; }
+.ct-side { grid-column: 1 / span 5; }
+.ct-mail { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px 16px; padding: 14px 0 16px; border-top: 1.5px solid var(--ink); }
+.ct-mail .tb-k { grid-column: 1 / -1; font: 500 0.625rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.ct-addr { min-width: 0; font: 650 1.3125rem/1.25 var(--sans); overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; transition: text-decoration-thickness 0.15s ease; }
+@media (hover: hover) and (pointer: fine) { .ct-addr:hover { text-decoration-thickness: 2px; } }
+.ct-copy { min-width: 96px; justify-content: center; }
+.ct-copy svg { fill: none; stroke: currentColor; stroke-width: 1.3; }
+.ct-copy .cp-t { transition: opacity 0.15s ease, filter 0.15s ease; }
+.ct-copy.swap .cp-t { opacity: 0.4; filter: blur(2px); }
+/* A failed copy explains itself in plain text colour: it is not an error. */
+.ct-mail .ct-status { grid-column: 1 / -1; font: 500 0.78125rem/1.5 var(--mono); color: var(--ink-2); }
+.ct-mail .ct-status:empty { display: none; }
+
+.ct-links { margin-top: 18px; border-top: 1px solid var(--ink); }
+.ct-links a {
+  display: grid; grid-template-columns: max-content minmax(16px, 1fr) max-content 14px; align-items: baseline; column-gap: 10px;
+  padding: 15px 0; border-bottom: 1px solid var(--hair); text-decoration: none;
+  transition: transform 0.16s var(--out);
+}
+.ct-links a:active { transform: scale(0.985); }
+.cl-k { font-weight: 650; font-size: 1.125rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.cl-lead { height: 1px; border-bottom: 1.5px dotted rgba(22, 24, 28, 0.36); }
+.cl-d { font: 500 0.8125rem/1.2 var(--mono); color: var(--ink-2); overflow-wrap: anywhere; }
+.ct-links svg { fill: none; stroke: currentColor; stroke-width: 1.4; }
+@media (hover: hover) and (pointer: fine) { .ct-links a:hover .cl-k { text-decoration-thickness: 2px; } }
+
+/* ── The form ── */
+
+.ct-form { grid-column: 7 / span 6; }
+.ct-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; padding: 22px 20px; }
+.fld { display: flex; flex-direction: column; gap: 7px; min-width: 0; }
+.fld-w { grid-column: 1 / -1; }
+.fld-k { font: 500 0.6875rem/1.2 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); }
+.fld input, .fld textarea {
+  width: 100%; min-width: 0; min-height: 46px; border: 1px solid var(--ink); border-radius: 0;
+  background: var(--paper); color: var(--ink);
+  font: 400 1rem/1.4 var(--sans);   /* 16px at the default size, which stops iOS zooming in */
+  padding: 11px 12px;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.fld textarea { resize: vertical; min-height: 132px; }
+.fld ::placeholder { color: var(--ink-3); opacity: 1; }
+.fld input:focus-visible, .fld textarea:focus-visible { outline: 0; background: var(--white); box-shadow: 0 0 0 1px var(--ink), 0 0 0 4px rgba(22, 24, 28, 0.12); }
+/* Only after the visitor has interacted, never on an untouched form. Colour is not the only
+   cue: the edge doubles (an inset ring, so nothing moves) and a message sits under the field. */
+.fld input:user-invalid, .fld textarea:user-invalid,
+.fld [aria-invalid='true'] { border-color: var(--accent-text); box-shadow: inset 0 0 0 1px var(--accent-text); }
+.contact-err { font-size: 0.875rem; line-height: 1.45; color: var(--accent-text); }
+
+/* Honeypot: off screen for people, still in the form for bots. */
+.contact-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.ct-send { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.contact-send[aria-disabled='true'] { opacity: 0.6; cursor: progress; }
+.contact-status { flex: 1 1 14rem; min-width: 0; font: 500 0.78125rem/1.5 var(--mono); color: var(--ink-2); }
+.contact-status[data-state='ok'] { color: var(--ok); }
+.contact-status[data-state='wait'] { color: var(--held); }
+.contact-status[data-state='err'] { color: var(--accent-text); }
+
+/* ── Without JavaScript ──
+   The form would send nothing, and the copy button would do nothing, so neither is offered.
+   A line with the address takes the form's place. With JavaScript that line never shows. */
+html:not(.js) .ct-form,
+html:not(.js) .ct-copy { display: none; }
+.contact-nojs { grid-column: 7 / span 6; align-self: start; max-width: 40ch; font-size: 1rem; line-height: 1.55; color: var(--ink-2); }
+html.js .contact-nojs { display: none; }
+
+@media (max-width: 1099px) {
+  .ct-side { grid-column: 1 / span 6; }
+  .ct-fields { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 899px) {
+  .ct-body { margin-top: 40px; }
+  .ct-form, .contact-nojs { margin-top: calc(var(--kizz-h) + 40px); }
+  .ct-addr { font-size: 1.1875rem; }
+}
+
+/* Print: the address and profile links matter on paper; the form and the copy button don't. */
+@media print {
+  .ct-form, .ct-copy, .ct-status, .contact-nojs { display: none; }
+  .ct-links svg { display: none; }
+  .ct-links a[href^='http']::after { content: attr(href); grid-column: 1 / -1; font: 400 0.75rem var(--mono); color: var(--ink-3); overflow-wrap: anywhere; }
+}

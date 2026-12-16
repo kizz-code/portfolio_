@@ -3,30 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kshitiz Kumar · Software Engineer</title>
-    <meta name="description" content="Kshitiz Kumar builds products from interface to backend. 4th-year CS student at IET DAVV, Full Stack Developer at Equinext, 1st Prize at Void Hacks 8.0." />
+    <title>Kshitiz Kumar · Software engineer</title>
+    <meta name="description" content="Software engineer. Data Engineer intern at EPAM Systems from January 2027. Before that, five months owning a live mutual fund platform at Equinext." />
     <link rel="canonical" href="https://portfolio-three-sepia-88.vercel.app/" />
     <meta name="author" content="Kshitiz Kumar" />
-    <meta name="theme-color" content="#f4f5f7" />
+    <!-- The sheet is paper-light only. -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#fbfbf9" />
 
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://portfolio-three-sepia-88.vercel.app/" />
-    <meta property="og:title" content="Kshitiz Kumar · Software Engineer" />
-    <meta property="og:description" content="I build products from interface to backend. Full Stack Developer at Equinext, 1st Prize at Void Hacks 8.0, incoming at EPAM." />
+    <meta property="og:title" content="Kshitiz Kumar · Software engineer" />
+    <meta property="og:description" content="Software engineer. Data Engineer intern at EPAM Systems from January 2027. Before that, five months owning a live mutual fund platform at Equinext." />
     <meta property="og:image" content="https://portfolio-three-sepia-88.vercel.app/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Kshitiz Kumar, software engineer" />
     <meta name="twitter:card" content="summary_large_image" />
 
+    <!-- PNG first, for browsers without SVG favicons (Safari before 26); sizes="32x32" keeps the
+         others on the SVG. /favicon.ico is there too, for tools that only ask for that path. -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="preload" href="/fonts/geist.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Both faces are above the fold: Archivo for the name and copy, JetBrains Mono for the
+         title block and the ruler. Latin subsets, self-hosted (see styles.css). -->
+    <link rel="preload" href="/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/jetbrains-mono-500.woff2" as="font" type="font/woff2" crossorigin />
 
     <script>
-      // Before first paint: enable JS-only reveal styles and apply a saved dark theme (light is the default).
-      document.documentElement.classList.add('js')
-      try { if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch (e) {}
+      // Before first paint. js: JavaScript is on (no-JS fallbacks key off its absence).
+      // rm: the visitor asked for reduced motion (reveals become plain fades).
+      // pre: scroll reveals may start hidden. If the app has not started within 4s (a failed or
+      // very slow script), pre is dropped so nothing stays hidden.
+      (function (d) {
+        d.classList.add('js', 'pre')
+        if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('rm')
+        setTimeout(function () { if (!window.__sheetReady) d.classList.remove('pre') }, 4000)
+      })(document.documentElement)
     </script>
 
     <script type="application/ld+json">
@@ -35,10 +49,10 @@
         "@type": "Person",
         "name": "Kshitiz Kumar",
         "url": "https://portfolio-three-sepia-88.vercel.app/",
-        "jobTitle": "Full Stack Developer",
-        "worksFor": { "@type": "Organization", "name": "Equinext", "url": "https://equinextstrategies.com" },
+        "jobTitle": "Software Engineer",
+        "description": "Software engineer. Data Engineer intern at EPAM Systems from January 2027. B.Tech at IET DAVV, graduating May 2027.",
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "Institute of Engineering and Technology, DAVV, Indore" },
-        "award": "1st Prize, Void Hacks 8.0 (2026)",
+        "award": "1st prize, Void Hacks 8.0 (2026)",
         "email": "mailto:kshitizashok2@gmail.com",
         "sameAs": [
           "https://github.com/kizz-code",

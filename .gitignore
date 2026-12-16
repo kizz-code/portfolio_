@@ -24,3 +24,7 @@ dist-ssr/
 
 # local browser-tool output
 .playwright-mcp/
+
+# design samples and local test builds (not part of the site)
+_concepts/
+dist-*/

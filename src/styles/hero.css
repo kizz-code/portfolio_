@@ -1,0 +1,97 @@
+/* ── Hero: the sheet's title area ─────────────────────────────────
+   Ruler | the name across the full sheet | copy (cols 1-5), the stand (6-7), proof and the
+   title block (8-12). Nothing here waits for a scroll: only the ruler ticks and the proof
+   leaders draw in, and only with JavaScript and motion allowed (html.pre).
+   ─────────────────────────────────────────────────────────────── */
+
+.hero {
+  --kh-hero: 176px;   /* the poster's height on the stand */
+  display: flex; flex-direction: column;
+  min-height: calc(100vh - var(--nav-h)); min-height: calc(100svh - var(--nav-h));
+  padding-bottom: 104px;
+}
+.hero-wrap { flex: 1; display: flex; flex-direction: column; }
+
+.ruler { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gut); height: 30px; border-bottom: 1px solid var(--hair); }
+.ruler span { position: relative; align-self: end; padding: 0 0 8px 7px; font: 500 0.625rem/1 var(--mono); letter-spacing: 0.06em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ruler span::before, .ruler span::after { content: ''; position: absolute; bottom: 0; width: 1px; background: var(--hair-2); transform-origin: bottom; }
+.ruler span::before { left: 0; height: 14px; }
+.ruler span::after { right: 0; height: 6px; }
+.pre:not(.rm) .ruler span::before, .pre:not(.rm) .ruler span::after { transform: scaleY(0); }
+.pre:not(.rm) .ruler.in span::before, .pre:not(.rm) .ruler.in span::after { transform: none; transition: transform 0.5s var(--out) calc(var(--i) * 40ms); }
+
+.hero-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 44px; }
+
+/* Hero.jsx sets the size that fills the sheet; this is the first-paint size. */
+.name { margin-top: 6px; font-family: var(--sans); font-weight: 800; font-size: clamp(2.5rem, 7.6vw, 7rem); line-height: 0.84; font-stretch: 125%; letter-spacing: -0.012em; text-transform: uppercase; white-space: nowrap; }
+.name .nm { display: inline-block; }
+
+.hero-grid { position: relative; margin-top: 52px; align-items: start; }
+.hero-copy { grid-column: 1 / span 5; }
+.hero-line { font-size: 1.3125rem; line-height: 1.45; color: var(--ink-2); text-wrap: pretty; }
+.hero-line strong { font-weight: 650; color: var(--ink); }
+.stack { margin-top: 24px; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+
+/* The stand: a hatched plinth. Opaque, so the line starting at his feet runs behind it. */
+.hero-fig { grid-column: 6 / span 2; position: relative; padding-top: calc(var(--kh-hero) + 16px); }
+.plinth {
+  position: relative; height: 18px; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--ink);
+  background: repeating-linear-gradient(-45deg, rgba(22, 24, 28, 0.38) 0 1px, transparent 1px 6px), var(--paper);
+}
+/* Dot 1, his feet, at the middle of the plinth's top edge. */
+.j-dot.jd.hero-stand { left: 50%; top: -6.75px; margin-left: -6px; --s: 1.35; }
+/* Dot 2 (ghost): its own spot in the stand's columns, 28px below the tallest part of the row. */
+.j-dot.jd.hero-drop { grid-column: 6 / span 2; grid-row: 1; left: 50%; bottom: -34px; margin-left: -6px; }
+/* Phones: a still stands on the plinth instead. */
+.hero-still { position: absolute; left: 50%; bottom: calc(100% - 6px); width: auto; height: var(--kh-hero); max-width: none; transform: translateX(-50%); }
+
+.hero-side { grid-column: 8 / span 5; display: flex; flex-direction: column; gap: 22px; }
+.proof { display: grid; grid-template-columns: max-content minmax(20px, 1fr) minmax(0, max-content); border-top: 1.5px solid var(--ink); }
+.proof li { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: start; padding: 14px 0; border-bottom: 1px solid var(--hair); }
+.p-when { font: 500 0.75rem/20px var(--mono); color: var(--ink-2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.p-lead { height: 14px; margin: 0 12px; border-bottom: 1.5px dotted rgba(22, 24, 28, 0.42); transform-origin: left; }
+.pre:not(.rm) .p-lead { transform: scaleX(0); }
+.pre:not(.rm) .proof.in .p-lead { transform: none; transition: transform 0.7s var(--out) calc(0.3s + var(--i) * 70ms); }
+.pre.rm .p-lead { opacity: 0; }
+.pre.rm .proof.in .p-lead { opacity: 1; transition: opacity 0.3s var(--out); }
+.p-what b { display: block; font-weight: 650; font-size: 1rem; line-height: 20px; }
+.p-what span { display: block; margin-top: 3px; font-size: 0.9375rem; line-height: 1.4; color: var(--ink-2); }
+/* The lead credential: Equinext, above the other two and larger. */
+.proof .pl { display: block; padding: 16px 0 20px; border-bottom: 1px solid var(--hair-2); }
+.pl-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.pl-name { margin-top: 10px; font-weight: 700; font-size: 1.6875rem; line-height: 1.1; letter-spacing: -0.012em; }
+.pl-note { margin-top: 7px; font-size: 1.0625rem; line-height: 1.45; color: var(--ink); }
+
+.tblock { align-self: flex-end; width: min(100%, 384px); display: grid; grid-template-columns: 1fr 1fr; border: 1.5px solid var(--ink); background: var(--paper); }
+.tb { display: flex; align-items: baseline; gap: 14px; min-width: 0; padding: 9px 12px 10px; border-top: 1px solid var(--ink); }
+.tb:first-child { border-top: 0; }
+.tb-w { grid-column: 1 / -1; }
+.tb-r { border-left: 1px solid var(--ink); }
+.tb-k { min-width: 40px; font: 500 0.625rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.tb-v { font: 700 0.8125rem/1.2 var(--sans); font-stretch: 115%; letter-spacing: 0.04em; text-transform: uppercase; }
+.tb-c { min-width: 0; font: 500 0.9375rem/1.2 var(--sans); overflow-wrap: anywhere; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; transition: text-decoration-thickness 0.15s ease; }
+@media (hover: hover) and (pointer: fine) { .tb-c:hover { text-decoration-thickness: 2px; } }
+
+@media (max-width: 1175px) {
+  .hero { --kh-hero: 156px; }
+}
+
+@media (max-width: 899px) {
+  .ruler { display: none; }
+  .hero { --kh-hero: 150px; min-height: 0; padding-bottom: 72px; }
+  .hero-body { padding-top: 32px; }
+  .name { margin-top: 0; white-space: normal; line-height: 0.9; }
+  .name .nl { display: block; }
+  .hero-grid { margin-top: 30px; }
+  .hero-line { font-size: 1.1875rem; }
+  .hero-fig { width: 184px; margin-top: 40px; }
+  /* One column: the ghost sits in the left margin between the stand and the proof. */
+  .j-dot.jd.hero-drop { position: relative; left: calc(-1 * var(--gx) - 6px); bottom: auto; margin: 16px 0 4px; }
+  .hero-side { margin-top: 28px; }
+  .proof { display: block; }
+  .proof li { display: block; }
+  .p-lead { display: none; }
+  .p-what { display: block; margin-top: 4px; }
+  .tblock { width: 100%; }
+}

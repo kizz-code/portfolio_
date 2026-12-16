@@ -1,0 +1,40 @@
+/* ── 05 Path: four stops, set left and right of a zig-zag spine ───
+   Left stops take cols 1-5, right stops cols 8-12; the guide line zig-zags in the open
+   columns between, 40px out from each block, at the end of its dotted lead.
+   ─────────────────────────────────────────────────────────────── */
+
+.tl-start { position: relative; height: 0; }
+.tl-start .j-dot.jd { top: 14px; }
+.tl { position: relative; margin-top: 112px; }
+.tl-row + .tl-row { margin-top: 36px; }
+.tl-in { position: relative; grid-column: 1 / span 5; padding-top: 14px; border-top: 1.5px solid var(--ink); }
+.tl-r .tl-in { grid-column: 8 / span 5; }
+.tl-in::after { content: ''; position: absolute; top: -1.5px; width: 40px; border-top: 1.5px dotted rgba(22, 24, 28, 0.42); }
+.tl-l .tl-in::after { left: 100%; }
+.tl-r .tl-in::after { right: 100%; }
+.tl-date { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; font: 500 0.78125rem/1.5 var(--mono); color: var(--ink-2); }
+.tl-in h3 { margin-top: 12px; font-family: var(--sans); font-weight: 700; font-size: 1.5rem; line-height: 1.2; font-stretch: 110%; letter-spacing: -0.01em; }
+.tl-in > p:last-of-type { margin-top: 8px; font-size: 1.0625rem; line-height: 1.55; color: var(--ink-2); max-width: 30em; }
+.tl-epam .tl-in { border-top-width: 2px; }
+.tl-epam h3 { font-size: 1.875rem; font-stretch: 118%; }
+
+/* The dot at the end of each lead, on the block's top rule. */
+.j-dot.jd.tl-dot { top: -6.75px; }
+.tl-l .j-dot.jd.tl-dot { left: calc(100% + 34px); }
+.tl-r .j-dot.jd.tl-dot { right: calc(100% + 34px); }
+/* Ghost under the last row, 28px below it, on the same side. */
+.j-dot.jd.tl-end { bottom: -34px; }
+.tl-l .j-dot.jd.tl-end { left: calc(100% + 34px); }
+.tl-r .j-dot.jd.tl-end { right: calc(100% + 34px); }
+
+@media (max-width: 899px) {
+  .tl { margin-top: 48px; }
+  .tl-row + .tl-row { margin-top: 40px; }
+  .tl-in::after { display: none; }
+  /* Room above the EPAM row for mini Kizz. */
+  .tl-epam { padding-top: calc(var(--kizz-h) + 8px); }
+  .tl-epam h3 { font-size: 1.625rem; }
+  /* One column: every stop's dot in the left margin. */
+  .tl-l .j-dot.jd.tl-dot, .tl-r .j-dot.jd.tl-dot,
+  .tl-l .j-dot.jd.tl-end, .tl-r .j-dot.jd.tl-end { left: calc(-1 * var(--gx) - 6px); right: auto; }
+}

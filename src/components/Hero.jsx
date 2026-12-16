@@ -1,140 +1,115 @@
-import { useEffect, useRef, useState } from 'react'
-import { heroStack, links, proof } from '../data.js'
-import { ArrowDown, ArrowUpRight, FileText, Trophy } from './icons.jsx'
-import { motionOK, useMagnetic } from './motion.jsx'
+import { useCallback, useRef } from 'react'
+import { links } from '../data.js'
+import {
+  heroActions, heroKizz, heroLead, heroLine, heroName, heroProof, heroRole, heroRuler, heroStack, heroTitleBlock,
+} from '../content/hero.js'
+import { useLayoutTick } from '../hooks.js'
+import '../styles/hero.css'
 
 const NewTab = () => <span className="visually-hidden"> (opens in a new tab)</span>
 
-// Real product screens stacked in 3D. They shuffle forward every few seconds,
-// tilt toward the pointer, and pause while hovered, focused or off-screen.
-function ShotStack() {
-  const [front, setFront] = useState(0)
-  const [paused, setPaused] = useState(false)
-  const [visible, setVisible] = useState(true)
-  const shots = useRef(null)
-  const n = heroStack.length
-
-  useEffect(() => {
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting))
-    io.observe(shots.current)
-    return () => io.disconnect()
-  }, [])
-
-  useEffect(() => {
-    if (paused || !visible || !motionOK()) return
-    const id = setInterval(() => setFront((f) => (f + 1) % n), 3600)
-    return () => clearInterval(id)
-  }, [paused, visible, n])
-
-  useEffect(() => {
-    const el = shots.current
-    if (!el || !window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) return
-    const wrap = el.parentElement
-    let frame = 0
-    const move = (e) => {
-      const r = wrap.getBoundingClientRect()
-      const x = (e.clientX - r.left) / r.width - 0.5
-      const y = (e.clientY - r.top) / r.height - 0.5
-      cancelAnimationFrame(frame)
-      frame = requestAnimationFrame(() => {
-        el.style.setProperty('--ry', `${-9 + x * 12}deg`)
-        el.style.setProperty('--rx', `${5 - y * 9}deg`)
-      })
-    }
-    const leave = () => { cancelAnimationFrame(frame); el.style.removeProperty('--ry'); el.style.removeProperty('--rx') }
-    wrap.addEventListener('pointermove', move)
-    wrap.addEventListener('pointerleave', leave)
-    return () => { cancelAnimationFrame(frame); wrap.removeEventListener('pointermove', move); wrap.removeEventListener('pointerleave', leave) }
-  }, [])
-
-  const current = heroStack[front]
-  return (
-    <div
-      className="stack-wrap shots-in"
-      onMouseEnter={() => setPaused(true)}
-      onMouseLeave={() => setPaused(false)}
-      onFocus={() => setPaused(true)}
-      onBlur={() => setPaused(false)}
-    >
-      <div className="shots" ref={shots}>
-        {heroStack.map((s, i) => {
-          const p = (i - front + n) % n
-          return (
-            <a key={s.img} className="shot" data-p={p} href={s.href} tabIndex={p === 0 ? 0 : -1} aria-hidden={p === 0 ? undefined : 'true'}>
-              <span className="visually-hidden">{s.name}: {s.note}</span>
-              <img src={`/img/${s.img}.webp`} width={s.w} height={s.h} alt="" decoding="async"
-                fetchpriority={i === 0 ? 'high' : undefined} />
-            </a>
-          )
-        })}
-      </div>
-      <div className="shots-caption">
-        <div className="shots-dots" role="group" aria-label="Choose a screen">
-          {heroStack.map((s, i) => (
-            <button key={s.img} type="button" aria-pressed={front === i} aria-label={`Show ${s.name}`} onClick={() => setFront(i)} />
-          ))}
-        </div>
-        <p className="shots-label"><strong>{current.name}</strong>, {current.note}</p>
-      </div>
-    </div>
-  )
-}
-
+// First screen, set as the sheet's title area: a column ruler, the name across the full sheet
+// width, then copy | the stand mini Kizz waits on | proof and the title block.
+// Everything here is visible on first paint; only the ruler ticks and the proof leaders draw.
+//
+// Guide line: it starts at the stand (his feet), drops straight down the stand's columns to a
+// ghost dot below the whole row, then sweeps into the left margin for the sign-off.
 export default function Hero() {
-  const cta = useRef(null)
-  useMagnetic(cta)
-  const words = ['I', 'build', 'products', 'from']
+  const nameRef = useRef(null)
+
+  // The name is set to the full sheet width: measured at 100px, then scaled to fit.
+  const fitName = useCallback(() => {
+    const el = nameRef.current
+    const inner = el?.firstElementChild
+    if (!el || !inner) return
+    el.style.fontSize = '100px'
+    const w = inner.getBoundingClientRect().width
+    const avail = el.clientWidth
+    if (!w || !avail) { el.style.fontSize = ''; return }
+    el.style.fontSize = `${Math.max(34, Math.min(200, (100 * avail / w) * 0.995)).toFixed(2)}px`
+  }, [])
+  useLayoutTick(fitName)
+
+  const tb = heroTitleBlock
 
   return (
-    <section className="hero" aria-labelledby="hero-title">
-      <div className="container">
-        <div className="hero-grid">
-          <div>
-            <p className="label hero-eyebrow enter">Kshitiz Kumar · Software engineer</p>
-            <h1 id="hero-title" className="hero-title">
-              {words.map((w, i) => (
-                <span key={w}><span className="w"><span style={{ '--wi': i }}>{w}</span></span>{' '}</span>
-              ))}
-              <em><span className="hl">
-                <span className="w"><span style={{ '--wi': 4 }}>interface</span></span>{' '}
-                <span className="w"><span style={{ '--wi': 5 }}>to</span></span>{' '}
-                <span className="w"><span style={{ '--wi': 6 }}>backend</span></span>
-              </span></em><span className="w"><span style={{ '--wi': 6 }}>.</span></span>
-            </h1>
-            <p className="hero-sub enter" style={{ '--d': 520 }}>
-              I'm Kshitiz, a 4th-year CS student at IET DAVV. I ship analytics features on a <strong>live fintech
-              platform at Equinext</strong>, and I built the money-mule tracing engine that <strong>won Void Hacks 8.0</strong>.
-            </p>
-            <div className="hero-ctas enter" style={{ '--d': 600 }}>
-              <a ref={cta} href="#work" className="btn btn-primary">
-                View selected work <ArrowDown className="arrow-d" size={16} />
-              </a>
-              <a href={links.resume} className="btn" download="Kshitiz_Kumar_Resume.pdf">
-                <FileText size={16} /> Download résumé
-              </a>
-            </div>
-            <p className="hero-secondary enter" style={{ '--d': 660 }}>
-              <a className="link ext" href={links.resume} target="_blank" rel="noreferrer">View résumé<ArrowUpRight size={14} /><NewTab /></a>
-              <a className="link ext" href={links.github} target="_blank" rel="noreferrer">GitHub<ArrowUpRight size={14} /><NewTab /></a>
-              <a className="link ext" href={links.linkedin} target="_blank" rel="noreferrer">LinkedIn<ArrowUpRight size={14} /><NewTab /></a>
-            </p>
-          </div>
-          <ShotStack />
+    <section id="top" className="hero" aria-labelledby="hero-name">
+      <div className="wrap hero-wrap">
+        <div className="ruler" data-reveal="draw" aria-hidden="true">
+          {heroRuler.map((n, i) => <span key={n} style={{ '--i': i }}>{n}</span>)}
         </div>
 
-        <ul className="proof" aria-label="At a glance">
-          {proof.map((p, i) => (
-            <li key={p.title} style={{ '--pi': i }}>
-              <a href={p.href} className="spot">
-                <span className={`proof-tag${p.accent ? ' accent' : ''}`}>
-                  {p.accent && <Trophy size={11} />} {p.tag}
+        <div className="hero-body">
+          <h1 id="hero-name" className="name" ref={nameRef}>
+            <span className="nm"><span className="nl">{heroName[0]}</span> <span className="nl">{heroName[1]}</span></span>
+          </h1>
+
+          <div className="g12 hero-grid">
+            <div className="hero-copy">
+              <p className="hero-line"><strong>{heroRole}</strong> {heroLine}</p>
+              <ul className="chips stack" aria-label="Stack">
+                {heroStack.map((s) => <li key={s}>{s}</li>)}
+              </ul>
+              <div className="actions">
+                <a className="btn btn-ink" href="#work">
+                  {heroActions.work}
+                  <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M7 1v11M2.5 7.5 7 12l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.5" /></svg>
+                </a>
+                <a className="btn btn-line" href={links.resume} target="_blank" rel="noopener">
+                  {heroActions.resume}<span className="visually-hidden"> (PDF, opens in a new tab)</span>
+                </a>
+              </div>
+            </div>
+
+            <div className="hero-fig" aria-hidden="true">
+              {/* Perch 1: the hero stand. He stands on the plinth's top edge and waves once. */}
+              <div className="plinth" data-perch="hero-stand" data-perch-kind="stand" data-gesture="greeting">
+                {/* Dot 1: his feet. The poster is his still here until the 3D figure is live. */}
+                <span className="j-dot jd jd-stand hero-stand" data-scale="1.35" data-gesture="greeting" data-mouth="grin">
+                  <img className="kizz-poster" src={heroKizz.src} width={heroKizz.width} height={heroKizz.height} alt="" decoding="async" fetchpriority="high" />
                 </span>
-                <span className="proof-title">{p.title}</span>
-                <span className="proof-sub">{p.sub}</span>
-              </a>
-            </li>
-          ))}
-        </ul>
+                {/* Phones: the same still, standing on the plinth (kizz.css shows it at 820px and below). */}
+                <img className="kizz-still hero-still" src={heroKizz.src} width={heroKizz.width} height={heroKizz.height} alt="" decoding="async" />
+              </div>
+            </div>
+
+            {/* Dot 2 (ghost): below everything in the hero row, under the stand. */}
+            <span className="j-dot ghost jd hero-drop" aria-hidden="true" data-scale="1" data-gesture="none" data-mouth="smile" />
+
+            <div className="hero-side">
+              <ol className="proof" data-reveal="draw" aria-label="At a glance">
+                <li className="pl">
+                  <p className="pl-top">
+                    <span className="p-when">{heroLead.when}</span>
+                    <a className="ann" href="#signoff">
+                      {heroLead.tag}
+                      <svg width="9" height="11" viewBox="0 0 9 11" aria-hidden="true" focusable="false"><path d="M4.5 0v9.5M1 6.5l3.5 3.5L8 6.5" /></svg>
+                    </a>
+                  </p>
+                  <p className="pl-name">{heroLead.name}</p>
+                  <p className="pl-note">{heroLead.note}</p>
+                </li>
+                {heroProof.map((p, i) => (
+                  <li key={p.name} style={{ '--i': i }}>
+                    <span className="p-when">{p.when}</span>
+                    <span className="p-lead" aria-hidden="true" />
+                    <span className="p-what"><b>{p.name}</b><span>{p.note}</span></span>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="tblock">
+                <p className="tb tb-w"><span className="tb-k">{tb.name[0]}</span><span className="tb-v">{tb.name[1]}</span></p>
+                <p className="tb tb-w"><span className="tb-k">{tb.role[0]}</span><span className="tb-v">{tb.role[1]}</span></p>
+                <p className="tb tb-w"><span className="tb-k">{tb.email}</span><a className="tb-c" href={`mailto:${links.email}`}>{links.email}</a></p>
+                <p className="tb"><span className="tb-k">{tb.links}</span><a className="tb-c" href={links.linkedin} target="_blank" rel="noopener">LinkedIn<NewTab /></a></p>
+                <p className="tb tb-r"><a className="tb-c" href={links.github} target="_blank" rel="noopener">GitHub<NewTab /></a></p>
+                <p className="tb"><span className="tb-k">{tb.sheet[0]}</span><span className="tb-v">{tb.sheet[1]}</span></p>
+                <p className="tb tb-r"><span className="tb-k">{tb.date[0]}</span><span className="tb-v">{tb.date[1]}</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )
