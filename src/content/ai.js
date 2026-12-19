@@ -5,7 +5,7 @@ export const ai = {
   index: '04',
   label: 'AI build',
   title: 'The one walking with you is me.',
-  intro: 'I keep up with new AI models by building real things with them. This figure went from my photos to a rigged 3D model in three days, on free tools only.',
+  intro: 'I keep up with new AI models by building real things with them. This figure went from my photos to a rigged 3D model in three days, with no paid 3D tools or assets.',
   no: '04.1',
   kicker: 'Built with AI tools · Dec\u00a02026',
   points: [

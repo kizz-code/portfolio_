@@ -174,7 +174,7 @@ export const cases = {
   kizz: {
     kicker: 'Built with AI tools · Dec 2026',
     title: 'How I made mini Kizz',
-    lede: 'A 3D figure of me, made from my photos in three days on free tools. I chose the tools, wrote the briefs and checked every result before the next step.',
+    lede: 'A 3D figure of me, made from my photos in three days with no paid 3D tools or assets. I chose the tools, wrote the briefs and checked every result before the next step.',
     viewer: {
       modelUrl: '/kizz/chibi.glb',
       mouthPath: '/kizz/mouths/',
@@ -231,7 +231,7 @@ export const cases = {
     ],
     stats: [
       ['Made', '12 to 14 Dec 2026'],
-      ['Total spend', '₹0', 'Free tiers and open models'],
+      ['Paid 3D tools', 'None', 'Open models and a CC0 rig'],
       ['Size', '1.7\u00a0MB'],
       ['Animations', '19'],
     ],
